@@ -22,6 +22,6 @@ export class CartSidebarComponent {
   readonly SHIPPING_THRESHOLD = SHIPPING_THRESHOLD;
 
   thresholdLeft(): number {
-    return Math.max(0, SHIPPING_THRESHOLD - this.cart.itemsTotal());
+    return Math.max(0, SHIPPING_THRESHOLD - this.cart.physicalTotal());
   }
 }

@@ -129,6 +129,10 @@ export class DashboardComponent implements OnInit {
     this.router.navigate(['/admin/produits']);
   }
 
+  navigateToGiftCards(): void {
+    this.router.navigate(['/admin/cartes-cadeaux']);
+  }
+
   navigateToFormations(): void {
     this.router.navigate(['/admin/formations']);
   }

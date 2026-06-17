@@ -22,6 +22,10 @@ export const adminRoutes: Routes = [
     loadComponent: () => import('./pages/products-management/products-management.component').then(m => m.ProductsManagementComponent)
   },
   {
+    path: 'cartes-cadeaux',
+    loadComponent: () => import('./pages/gift-cards-management/gift-cards-management.component').then(m => m.GiftCardsManagementComponent)
+  },
+  {
     path: 'commandes',
     loadComponent: () => import('./pages/orders-management/orders-management.component').then(m => m.OrdersManagementComponent)
   },

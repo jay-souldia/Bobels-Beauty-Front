@@ -25,6 +25,10 @@ export const publicRoutes: Routes = [
     path: 'formations',
     loadComponent: () => import('./pages/trainings/trainings.component').then(m => m.TrainingsComponent)
   },
+  {
+    path: 'cartes-cadeaux',
+    loadComponent: () => import('./pages/gift-cards/gift-cards.component').then(m => m.GiftCardsComponent)
+  },
 
   // ── Boutique ──────────────────────────────────────────────────────────────
   {
