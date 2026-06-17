@@ -5,8 +5,10 @@ import { API_CONFIG } from '../config/environment.config';
 import { PaymentType } from '../models/appointment.model';
 
 export interface OrderIntentItem {
-  productId: string;
-  quantity:  number;
+  itemType:    'Product' | 'GiftCard';
+  productId?:  string;
+  giftCardId?: string;
+  quantity:    number;
 }
 
 export interface CreateOrderIntentDto {

@@ -1,0 +1,81 @@
+<div class="gift-cards-container">
+  <div class="header">
+    <h1>Cartes Cadeaux</h1>
+    <p>Offrez la beauté avec une carte cadeau Bobels Beauty</p>
+  </div>
+
+  <div class="filters">
+    <span class="search-field">
+      <i class="pi pi-search"></i>
+      <input
+        type="text"
+        pInputText
+        placeholder="Rechercher une carte cadeau..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)" />
+    </span>
+
+    @if (searchTerm()) {
+    <p-button icon="pi pi-times" label="Effacer" severity="secondary" (onClick)="clearSearch()"></p-button>
+    }
+  </div>
+
+  @if (giftCardsResource.isLoading()) {
+  <div class="loading">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (giftCardsResource.error()) {
+  <div class="error">
+    <i class="pi pi-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+    <p>Erreur lors du chargement des cartes cadeaux. Veuillez réessayer.</p>
+    <p-button label="Réessayer" (onClick)="retryLoad()"></p-button>
+  </div>
+  } @else if (filteredGiftCards().length === 0) {
+  <div class="empty-state">
+    <i class="pi pi-gift"></i>
+    <h3>Aucune carte cadeau disponible</h3>
+    <p>Aucune carte cadeau ne correspond à votre recherche.</p>
+  </div>
+  } @else {
+  <div class="gift-cards-grid">
+    @for (giftCard of filteredGiftCards(); track giftCard.id) {
+    <p-card [style]="{ 'height': '100%' }">
+      <ng-template pTemplate="header">
+        @if (giftCard.imageUrl | imageUrl; as imgSrc) {
+          <div class="gift-card-image-wrapper">
+            <img [src]="imgSrc" [alt]="giftCard.name" class="card-image" />
+          </div>
+        } @else {
+          <div class="gift-card-image">
+            <i class="pi pi-gift"></i>
+          </div>
+        }
+      </ng-template>
+
+      <ng-template pTemplate="title">
+        {{ giftCard.name }}
+      </ng-template>
+
+      <p class="gift-card-description">
+        {{ giftCard.description || 'Carte cadeau Bobels Beauty' }}
+      </p>
+
+      <div class="gift-card-info">
+        <span class="price">{{ giftCard.price | number:'1.2-2' }} €</span>
+      </div>
+
+      <ng-template pTemplate="footer">
+        <div class="card-actions">
+          <p-button
+            label="Ajouter au panier"
+            icon="pi pi-shopping-cart"
+            [style]="{ width: '100%' }"
+            (onClick)="cartService.addGiftCard(giftCard, 1)">
+          </p-button>
+        </div>
+      </ng-template>
+    </p-card>
+    }
+  </div>
+  }
+</div>

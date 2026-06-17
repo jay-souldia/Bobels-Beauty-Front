@@ -95,7 +95,9 @@ export class CheckoutComponent implements OnInit, AfterViewInit, OnDestroy {
     this.stripeError.set(null);
 
     const amountCents = Math.round(this.cart.grandTotal() * 100);
-    const items       = this.cart.items().map(i => ({ productId: i.product.id, quantity: i.quantity }));
+    const items       = this.cart.items().map(i => i.itemType === 'giftCard'
+      ? { itemType: 'GiftCard' as const, giftCardId: i.giftCardId, quantity: i.quantity }
+      : { itemType: 'Product'  as const, productId:  i.product.id, quantity: i.quantity });
 
     try {
       // 1. Créer le PaymentIntent côté backend (montant recalculé serveur)

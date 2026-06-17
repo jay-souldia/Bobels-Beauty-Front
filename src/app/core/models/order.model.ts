@@ -53,8 +53,12 @@ export interface CreateOrderDto {
   items: CreateOrderItemDto[];
 }
 
+export type CreateOrderItemType = 'Product' | 'GiftCard';
+
 export interface CreateOrderItemDto {
-  productId: string;
+  itemType: CreateOrderItemType;
+  productId?: string;
+  giftCardId?: string;
   quantity: number;
 }
 

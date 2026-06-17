@@ -3,8 +3,10 @@ import { PaymentType } from './appointment.model';
 // ── Checkout (boutique) ────────────────────────────────────────────────────
 
 export interface PendingCheckoutItem {
-  productId: string;
-  quantity:  number;
+  itemType:    'Product' | 'GiftCard';
+  productId?:  string;
+  giftCardId?: string;
+  quantity:    number;
 }
 
 export interface PendingCheckout {

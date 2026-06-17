@@ -81,7 +81,7 @@
         </div>
         @if (cart.shippingFee() > 0) {
           <p class="ship-hint">
-            Encore {{ (SHIPPING_THRESHOLD - cart.itemsTotal()) | number:'1.2-2' }} € pour la livraison offerte
+            Encore {{ (SHIPPING_THRESHOLD - cart.physicalTotal()) | number:'1.2-2' }} € pour la livraison offerte
           </p>
         }
 

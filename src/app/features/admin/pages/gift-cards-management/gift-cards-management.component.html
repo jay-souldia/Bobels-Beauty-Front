@@ -1,0 +1,92 @@
+<p-toast position="top-right"></p-toast>
+<div class="page-container">
+  <div class="page-header flex align-items-center gap-3 mb-6">
+    <p-button icon="pi pi-arrow-left" severity="secondary" [outlined]="true" [rounded]="true"
+      (onClick)="router.navigate(['/admin'])" pTooltip="Retour au tableau de bord" />
+    <h1 class="text-3xl font-bold m-0">Gestion des Cartes Cadeaux</h1>
+  </div>
+
+  @if (showForm()) {
+  <p-card styleClass="mb-6 shadow-sm">
+    <ng-template pTemplate="title">
+      <h2 class="m-0 text-xl font-medium">{{ isEditMode() ? 'Modifier la carte cadeau' : 'Nouvelle carte cadeau' }}</h2>
+    </ng-template>
+
+    <form [formGroup]="giftCardForm" (ngSubmit)="saveGiftCard()" class="mt-4">
+      <div class="grid gap-4">
+
+        <div class="col-12 md:col-8">
+          <p-iftalabel>
+            <input pInputText id="name" formControlName="name" class="w-full" />
+            <label for="name">Nom de la carte cadeau <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (giftCardForm.get('name')?.invalid && giftCardForm.get('name')?.touched) {
+          <small class="text-red-500 block mt-1">Le nom est requis (max 200 car.)</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-4">
+          <p-iftalabel>
+            <p-inputNumber id="price" formControlName="price" mode="currency" currency="EUR" locale="fr-FR"
+              styleClass="w-full" />
+            <label for="price">Prix <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (giftCardForm.get('price')?.invalid && giftCardForm.get('price')?.touched) {
+          <small class="text-red-500 block mt-1">Prix invalide (supérieur à 0)</small>
+          }
+        </div>
+
+        <div class="col-12">
+          <p-iftalabel>
+            <textarea pTextarea id="description" formControlName="description" [rows]="3" class="w-full"></textarea>
+            <label for="description">Description</label>
+          </p-iftalabel>
+        </div>
+
+        <div class="col-12 md:col-4">
+          <p-iftalabel>
+            <p-select id="isActive" formControlName="isActive" [options]="statusOptions"
+              optionLabel="label" optionValue="value" styleClass="w-full"></p-select>
+            <label for="isActive">Statut</label>
+          </p-iftalabel>
+        </div>
+
+        <div class="col-12">
+          <label class="block font-medium mb-2 text-sm text-color-secondary">Photo de la carte cadeau</label>
+          <app-image-upload folder="giftcards" [existingImageUrl]="giftCardForm.get('imageUrl')?.value"
+            (imageUploaded)="onImageUploaded($event)" (imageRemoved)="onImageRemoved()">
+          </app-image-upload>
+        </div>
+
+      </div>
+
+      <div class="flex justify-content-end gap-3 mt-5 pt-3 border-top-1 px-surface-border">
+        <p-button label="Annuler" severity="secondary" [outlined]="true" (onClick)="cancelForm()"></p-button>
+        <p-button [label]="isEditMode() ? 'Mettre à jour' : 'Créer'" type="submit"></p-button>
+      </div>
+    </form>
+  </p-card>
+  }
+
+  @if (giftCardsResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (giftCardsResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des données"></p-message>
+  } @else {
+  <div class="card">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="giftCardsResource.value() || []"
+      [actions]="tableActions"
+      [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }"
+      [toolbar]="toolbarConfig"
+      [globalFilterFields]="['name']"
+      [formVisible]="showForm()"
+      (newClicked)="showCreateForm()"
+      (deleteConfirmed)="onDeleteSelected($event)">
+    </app-data-table>
+  </div>
+  }
+</div>
