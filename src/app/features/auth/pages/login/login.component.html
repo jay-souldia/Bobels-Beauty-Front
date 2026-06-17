@@ -1,0 +1,49 @@
+<div class="login-card">
+  <p-card>
+    <div class="login-header">
+      <h1>Connexion</h1>
+      <p>Bienvenue chez Bobel's Beauty</p>
+    </div>
+
+    @if (errorMessage()) {
+      <p-message severity="error" styleClass="w-full mb-3">{{ errorMessage() }}</p-message>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <p-floatLabel class="w-full">
+          <input pInputText id="email" type="email" formControlName="email" class="w-full" autocomplete="email" />
+          <label for="email"><i class="pi pi-envelope mr-1"></i>Email</label>
+        </p-floatLabel>
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <small class="text-red-500">
+            {{ loginForm.get('email')?.hasError('required') ? 'Email requis' : 'Email invalide' }}
+          </small>
+        }
+      </div>
+
+      <div class="form-row">
+        <p-floatLabel class="w-full">
+          <p-password id="password" formControlName="password" [feedback]="false" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full" autocomplete="current-password" />
+          <label for="password"><i class="pi pi-lock mr-1"></i>Mot de passe</label>
+        </p-floatLabel>
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <small class="text-red-500">
+            {{ loginForm.get('password')?.hasError('required') ? 'Mot de passe requis' : 'Minimum 6 caractères' }}
+          </small>
+        }
+      </div>
+
+      @if (loading()) {
+        <div class="flex-center" style="height:48px;"><p-progressSpinner [style]="{width:'40px',height:'40px'}" strokeWidth="4"/></div>
+      } @else {
+        <p-button type="submit" label="Se connecter" icon="pi pi-sign-in" class="w-full" [style]="{'background':'linear-gradient(135deg,#667eea,#764ba2)','border':'none','width':'100%'}" [disabled]="loginForm.invalid" />
+      }
+    </form>
+
+    <div class="text-center mt-3">
+      <span style="color:#666;font-size:0.9rem;">Pas encore de compte ? </span>
+      <a routerLink="/auth/register" class="nav-link">Créer un compte</a>
+    </div>
+  </p-card>
+</div>

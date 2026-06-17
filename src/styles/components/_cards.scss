@@ -1,0 +1,73 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+/* ── Glassmorphism Card ── */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  margin-bottom: $spacing-lg;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-lg, 0 0 30px rgba(127, 90, 240, 0.15);
+    border-color: rgba(127, 90, 240, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ── Stats card ── */
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  transition: transform 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $glow-primary;
+  }
+
+  .stat-icon {
+    font-size: 2rem;
+    background: linear-gradient(135deg, $primary-color, $accent-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-title {
+    color: $text-secondary;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: $text-primary;
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .stat-trend {
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    &.trend-up   { color: $success-color; }
+    &.trend-down { color: $error-color; }
+  }
+}

@@ -1,0 +1,12 @@
+// SCSS Functions
+// Placeholder pour des fonctions SCSS personnalisées si nécessaire
+
+// Exemple : Fonction pour calculer un rem à partir de pixels
+@function rem($px, $base: 16) {
+  @return ($px / $base) * 1rem;
+}
+
+// Exemple : Fonction pour assombrir une couleur
+@function darken-color($color, $percentage) {
+  @return darken($color, $percentage);
+}

@@ -1,0 +1,130 @@
+<p-toast position="top-right"></p-toast>
+<div class="page-container">
+  <div class="page-header flex align-items-center gap-3 mb-6">
+    <p-button icon="pi pi-arrow-left" severity="secondary" [outlined]="true" [rounded]="true"
+      (onClick)="router.navigate(['/admin'])" pTooltip="Retour au tableau de bord" />
+    <h1 class="text-3xl font-bold m-0">Gestion des Employés</h1>
+  </div>
+
+  @if (showForm()) {
+  <p-card styleClass="mb-6 shadow-sm">
+    <ng-template pTemplate="title">
+      <h2 class="m-0 text-xl font-medium">{{ isEditMode() ? "Modifier l'employé" : 'Nouvel employé' }}</h2>
+    </ng-template>
+
+    <form [formGroup]="employeeForm" (ngSubmit)="saveEmployee()" class="mt-4">
+      <div class="grid gap-4">
+
+        <div class="col-12 md:col-6">
+          <p-iftalabel>
+            <input pInputText id="firstName" formControlName="firstName" class="w-full" />
+            <label for="firstName">Prénom <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (employeeForm.get('firstName')?.invalid && employeeForm.get('firstName')?.touched) {
+          <small class="text-red-500 block mt-1">Le prénom est requis (max 100 car.)</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-6">
+          <p-iftalabel>
+            <input pInputText id="lastName" formControlName="lastName" class="w-full" />
+            <label for="lastName">Nom <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (employeeForm.get('lastName')?.invalid && employeeForm.get('lastName')?.touched) {
+          <small class="text-red-500 block mt-1">Le nom est requis (max 100 car.)</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-6">
+          <p-iftalabel>
+            <input pInputText id="position" formControlName="position" class="w-full" />
+            <label for="position">Poste / Titre <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (employeeForm.get('position')?.invalid && employeeForm.get('position')?.touched) {
+          <small class="text-red-500 block mt-1">Le poste est requis (max 150 car.)</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-6">
+          <p-iftalabel>
+            <input pInputText id="email" formControlName="email" type="email" class="w-full" />
+            <label for="email">Email</label>
+          </p-iftalabel>
+          @if (employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched) {
+          <small class="text-red-500 block mt-1">Email invalide</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-4">
+          <p-iftalabel>
+            <input pInputText id="phoneNumber" formControlName="phoneNumber" class="w-full" />
+            <label for="phoneNumber">Téléphone</label>
+          </p-iftalabel>
+        </div>
+
+        <div class="col-12 md:col-3">
+          <p-iftalabel>
+            <p-inputNumber id="displayOrder" formControlName="displayOrder" styleClass="w-full" />
+            <label for="displayOrder">Ordre d'affichage</label>
+          </p-iftalabel>
+        </div>
+
+        @if (isEditMode()) {
+        <div class="col-12 md:col-3">
+          <p-iftalabel>
+            <p-select id="isActive" formControlName="isActive" [options]="statusOptions"
+              optionLabel="label" optionValue="value" styleClass="w-full"></p-select>
+            <label for="isActive">Statut</label>
+          </p-iftalabel>
+        </div>
+        }
+
+        <div class="col-12">
+          <p-iftalabel>
+            <textarea pTextarea id="bio" formControlName="bio" [rows]="3" class="w-full"></textarea>
+            <label for="bio">Biographie</label>
+          </p-iftalabel>
+          @if (employeeForm.get('bio')?.invalid && employeeForm.get('bio')?.touched) {
+          <small class="text-red-500 block mt-1">Max 1000 caractères</small>
+          }
+        </div>
+
+        <div class="col-12">
+          <label class="block font-medium mb-2 text-sm text-color-secondary">Photo de l'employé</label>
+          <app-image-upload folder="employees" [existingImageUrl]="currentImageUrl()"
+            (imageUploaded)="onImageUploaded($event)" (imageRemoved)="onImageRemoved()">
+          </app-image-upload>
+        </div>
+
+      </div>
+
+      <div class="flex justify-content-end gap-3 mt-5 pt-3 border-top-1 px-surface-border">
+        <p-button label="Annuler" severity="secondary" [outlined]="true" (onClick)="cancelForm()"></p-button>
+        <p-button [label]="isEditMode() ? 'Mettre à jour' : 'Créer'" type="submit"></p-button>
+      </div>
+    </form>
+  </p-card>
+  }
+
+  @if (employeesResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (employeesResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des employés"></p-message>
+  } @else {
+  <div class="card">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="employeesResource.value() || []"
+      [actions]="tableActions"
+      [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }"
+      [toolbar]="toolbarConfig"
+      [globalFilterFields]="['firstName', 'lastName', 'position', 'email']"
+      [formVisible]="showForm()"
+      (newClicked)="showCreateForm()"
+      (deleteConfirmed)="onDeleteSelected($event)">
+    </app-data-table>
+  </div>
+  }
+</div>

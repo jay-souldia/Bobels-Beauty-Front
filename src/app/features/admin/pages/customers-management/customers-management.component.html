@@ -1,0 +1,43 @@
+<p-toast></p-toast>
+<div class="page-container">
+  <div class="page-header mb-6">
+    <h1 class="text-3xl font-bold m-0">Gestion des Clients</h1>
+  </div>
+
+  <!-- Stats Grid avec composants réutilisables -->
+  <app-stats-grid [stats]="dashboardStats()"></app-stats-grid>
+
+  <!-- Filtres -->
+  <p-card styleClass="mt-6 mb-4 shadow-sm">
+    <div class="grid align-items-center">
+      <div class="col-12 md:col-6">
+        <p-iftalabel>
+          <input pInputText id="search" [ngModel]="searchTerm()" (ngModelChange)="onSearch($event)" class="w-full" />
+          <label for="search"><i class="pi pi-search mr-2"></i>Rechercher un client (Nom, email, tél...)</label>
+        </p-iftalabel>
+      </div>
+    </div>
+  </p-card>
+
+  <!-- Table avec DataTableComponent -->
+  @if (customersResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (customersResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des clients"></p-message>
+  } @else {
+  <p-card styleClass="shadow-sm">
+    <app-data-table [columns]="tableColumns" [data]="filteredCustomers()" [actions]="tableActions" [loading]="false"
+      [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }" (rowAction)="handleRowAction($event)">
+    </app-data-table>
+
+    @if (filteredCustomers().length === 0 && searchTerm()) {
+    <div class="text-center p-5 text-gray-500">
+      <i class="pi pi-search mb-3" style="font-size: 3rem;"></i>
+      <p class="m-0 text-xl">Aucun client ne correspond à votre recherche "{{ searchTerm() }}"</p>
+    </div>
+    }
+  </p-card>
+  }
+</div>

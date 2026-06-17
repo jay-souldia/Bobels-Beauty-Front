@@ -1,0 +1,66 @@
+@use 'variables' as *;
+
+// Card mixin (dark glassmorphism)
+@mixin card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: $spacing-lg;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Responsive grid
+@mixin responsive-grid($min-width, $gap) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// Button variant
+@mixin button-variant($bg-color, $hover-color: null) {
+  background-color: $bg-color;
+  color: $white;
+
+  @if $hover-color {
+    &:hover {
+      background-color: $hover-color;
+    }
+  } @else {
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+}
+
+// Transition
+@mixin transition($properties...) {
+  transition: $properties;
+}
+
+// Media query helpers
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}

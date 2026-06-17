@@ -1,0 +1,107 @@
+<!-- Overlay -->
+@if (cart.isOpen()) {
+  <div class="cart-overlay" (click)="cart.closeCart()"></div>
+}
+
+<!-- Sidebar -->
+<aside class="cart-sidebar" [class.cart-sidebar--open]="cart.isOpen()">
+  <!-- Header -->
+  <div class="cart-header">
+    <h2 class="cart-title">
+      <i class="pi pi-shopping-cart"></i>
+      Mon panier
+      @if (cart.totalItems() > 0) {
+        <span class="cart-badge">{{ cart.totalItems() }}</span>
+      }
+    </h2>
+    <button class="cart-close" (click)="cart.closeCart()" aria-label="Fermer le panier">
+      <i class="pi pi-times"></i>
+    </button>
+  </div>
+
+  <!-- Contenu -->
+  <div class="cart-body">
+
+    @if (cart.items().length === 0) {
+      <div class="cart-empty">
+        <i class="pi pi-shopping-bag"></i>
+        <p>Votre panier est vide</p>
+        <p-button label="Voir la boutique" routerLink="/boutique"
+          severity="secondary" [outlined]="true" size="small"
+          (onClick)="cart.closeCart()">
+        </p-button>
+      </div>
+    } @else {
+
+      <!-- Liste des articles -->
+      <ul class="cart-items">
+        @for (item of cart.items(); track item.product.id) {
+          <li class="cart-item">
+            <div class="cart-item-image">
+              @if (item.product.imageUrl) {
+                <img [src]="apiBase + item.product.imageUrl" [alt]="item.product.name" />
+              } @else {
+                <i class="pi pi-box"></i>
+              }
+            </div>
+            <div class="cart-item-info">
+              <p class="cart-item-name">{{ item.product.name }}</p>
+              <p class="cart-item-price">{{ item.product.price | number:'1.2-2' }} €</p>
+              <div class="cart-item-controls">
+                <button class="qty-btn" (click)="cart.updateQuantity(item.product.id, item.quantity - 1)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button class="qty-btn" (click)="cart.updateQuantity(item.product.id, item.quantity + 1)"
+                  [disabled]="item.quantity >= item.product.stockQuantity">+</button>
+              </div>
+            </div>
+            <div class="cart-item-right">
+              <span class="cart-item-subtotal">{{ item.product.price * item.quantity | number:'1.2-2' }} €</span>
+              <button class="cart-item-remove" (click)="cart.removeItem(item.product.id)" title="Retirer">
+                <i class="pi pi-trash"></i>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <!-- Récapitulatif -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Sous-total</span>
+          <span>{{ cart.itemsTotal() | number:'1.2-2' }} €</span>
+        </div>
+        <div class="summary-row">
+          <span>Livraison</span>
+          @if (cart.shippingFee() === 0) {
+            <span class="free-shipping">Offerte ✓</span>
+          } @else {
+            <span>{{ cart.shippingFee() | number:'1.2-2' }} €</span>
+          }
+        </div>
+        @if (cart.shippingFee() > 0) {
+          <p class="shipping-hint">
+            Plus que {{ (thresholdLeft() | number:'1.2-2') }} € pour la livraison offerte
+          </p>
+        }
+        <p-divider></p-divider>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span>{{ cart.grandTotal() | number:'1.2-2' }} €</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="cart-actions">
+        <p-button label="Voir le panier" routerLink="/boutique/panier"
+          severity="secondary" [outlined]="true" [style]="{'width':'100%'}"
+          (onClick)="cart.closeCart()">
+        </p-button>
+        <p-button label="Commander" icon="pi pi-arrow-right" iconPos="right"
+          routerLink="/boutique/commander"
+          [style]="{'width':'100%'}"
+          (onClick)="cart.closeCart()">
+        </p-button>
+      </div>
+    }
+  </div>
+</aside>

@@ -1,0 +1,163 @@
+<p-toast></p-toast>
+
+<div class="contact-container">
+  <div class="header">
+    <h1>Contactez-nous</h1>
+    <p>Nous sommes à votre écoute pour répondre à toutes vos questions</p>
+  </div>
+
+  @if (!submitSuccess()) {
+  <div class="content-wrapper">
+    <!-- Contact Information -->
+    <p-card>
+      <ng-template pTemplate="title">
+        Nos coordonnées
+      </ng-template>
+
+      <div class="contact-info-section mt-4">
+        <div class="info-item">
+          <i class="pi pi-map-marker"></i>
+          <div class="info-content">
+            <h3>Adresse</h3>
+            <p>51 avenue de la liberation</p>
+            <p>54520 Laxou, France</p>
+          </div>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="info-item">
+          <i class="pi pi-phone"></i>
+          <div class="info-content">
+            <h3>Téléphone</h3>
+            <p>+33 6 95 74 49 47</p>
+          </div>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="info-item">
+          <i class="pi pi-envelope"></i>
+          <div class="info-content">
+            <h3>Email</h3>
+            <p>bobels.beauty@gmail.com</p>
+          </div>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="info-item">
+          <i class="pi pi-clock"></i>
+          <div class="info-content">
+            <h3>Horaires d'ouverture</h3>
+            <ul class="hours-list">
+              @for (hour of openingHours; track hour.day) {
+              <li>
+                <span class="day">{{ hour.day }}</span>
+                <span>{{ hour.hours }}</span>
+              </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Contact Form -->
+    <p-card>
+      <ng-template pTemplate="title">
+        Envoyez-nous un message
+      </ng-template>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+        <div class="form-row">
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="firstName" formControlName="firstName" class="w-full" />
+              <label for="firstName">Prénom <span class="text-red-500">*</span></label>
+            </p-iftalabel>
+            @if (contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched) {
+            <small class="text-red-500">Obligatoire (min 2 caractères).</small>
+            }
+          </div>
+
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="lastName" formControlName="lastName" class="w-full" />
+              <label for="lastName">Nom <span class="text-red-500">*</span></label>
+            </p-iftalabel>
+            @if (contactForm.get('lastName')?.invalid && contactForm.get('lastName')?.touched) {
+            <small class="text-red-500">Obligatoire (min 2 caractères).</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="email" type="email" formControlName="email" class="w-full" />
+              <label for="email">Email <span class="text-red-500">*</span></label>
+            </p-iftalabel>
+            @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+            <small class="text-red-500">Un e-mail valide est obligatoire.</small>
+            }
+          </div>
+
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="phoneNumber" type="tel" formControlName="phoneNumber" class="w-full" />
+              <label for="phoneNumber">Téléphone (optionnel)</label>
+            </p-iftalabel>
+            @if (contactForm.get('phoneNumber')?.hasError('pattern')) {
+            <small class="text-red-500">Le téléphone doit contenir 10 chiffres.</small>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <p-iftalabel>
+            <input pInputText id="subject" formControlName="subject" class="w-full" />
+            <label for="subject">Sujet <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched) {
+          <small class="text-red-500">Le sujet est obligatoire (min 3 caractères).</small>
+          }
+        </div>
+
+        <div class="field">
+          <p-iftalabel>
+            <textarea pTextarea id="message" formControlName="message" [rows]="6" class="w-full"></textarea>
+            <label for="message">Message <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+          <small class="text-red-500">Le message est obligatoire (min 10 caractères).</small>
+          }
+        </div>
+
+        <div class="form-actions">
+          <p-button type="submit" label="Envoyer le message" icon="pi pi-send" [loading]="submitting()"
+            [disabled]="contactForm.invalid" styleClass="w-full md:w-auto"></p-button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+  } @else {
+  <!-- Success Message -->
+  <p-card styleClass="success-message max-w-2xl mx-auto mt-8">
+    <i class="pi pi-check-circle success-icon"></i>
+    <h2>Message envoyé avec succès!</h2>
+    <p>
+      Merci de nous avoir contactés. Nous avons bien reçu votre message et
+      nous vous répondrons dans les plus brefs délais.
+    </p>
+    <p>
+      Vous recevrez une confirmation par email à l'adresse que vous avez fournie.
+    </p>
+
+    <ng-template pTemplate="footer">
+      <p-button label="Envoyer un autre message" icon="pi pi-envelope" (onClick)="sendAnother()"
+        severity="secondary"></p-button>
+    </ng-template>
+  </p-card>
+  }
+</div>

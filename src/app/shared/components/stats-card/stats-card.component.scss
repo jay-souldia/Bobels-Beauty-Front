@@ -1,0 +1,13 @@
+// Les styles principaux des stat-card sont dans styles/components/_cards.scss
+// Ce fichier contient uniquement les ajustements spécifiques au composant
+
+@use '../../../../styles/abstracts/variables' as *;
+
+.stat-card {
+  // Les styles de base sont dans le fichier global _cards.scss
+  .stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+}

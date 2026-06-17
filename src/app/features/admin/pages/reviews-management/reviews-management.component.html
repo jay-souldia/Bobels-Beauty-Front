@@ -1,0 +1,49 @@
+<p-toast></p-toast>
+<div class="page-container">
+  <div class="page-header mb-6">
+    <h1 class="text-3xl font-bold m-0">Gestion des Avis Clients</h1>
+  </div>
+
+  <!-- Stats Grid avec composants réutilisables -->
+  <app-stats-grid [stats]="dashboardStats()"></app-stats-grid>
+
+  <!-- Filtres -->
+  <p-card styleClass="mt-6 mb-4 shadow-sm">
+    <ng-template pTemplate="title">
+      <h3 class="m-0 text-xl font-medium">Filtres</h3>
+    </ng-template>
+    <div class="grid mt-2">
+      <div class="col-12 md:col-4">
+        <p-iftalabel>
+          <p-select [ngModel]="selectedStatusFilter()" (ngModelChange)="filterByStatus($event)"
+            [options]="statusOptions" optionLabel="label" optionValue="value" styleClass="w-full"
+            placeholder="Sélectionnez un statut"></p-select>
+          <label>Filtrer par statut</label>
+        </p-iftalabel>
+      </div>
+    </div>
+  </p-card>
+
+  <!-- Table avec DataTableComponent -->
+  @if (reviewsResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (reviewsResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des avis"></p-message>
+  } @else {
+  <p-card styleClass="shadow-sm">
+    <app-data-table [columns]="tableColumns" [data]="filteredReviews()" [actions]="tableActions" [loading]="false"
+      [statusType]="'review'" [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }"
+      (rowAction)="handleRowAction($event)">
+    </app-data-table>
+
+    @if (filteredReviews().length === 0) {
+    <div class="text-center p-5 text-gray-500">
+      <i class="pi pi-search mb-3" style="font-size: 3rem;"></i>
+      <p class="m-0 text-xl">Aucun avis trouvé pour ce filtre</p>
+    </div>
+    }
+  </p-card>
+  }
+</div>

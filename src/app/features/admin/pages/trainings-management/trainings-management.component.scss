@@ -1,0 +1,102 @@
+@use '../../../../../styles/abstracts/variables' as *;
+@use '../../../../../styles/abstracts/mixins' as *;
+
+.page-container {
+  padding: $spacing-xl;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0;
+  }
+}
+
+.form-card {
+  margin-bottom: $spacing-xl;
+  padding: $spacing-xl;
+  background: $white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: $spacing-lg;
+    color: $text-primary;
+    font-size: 1.5rem;
+  }
+
+  mat-form-field {
+    margin-bottom: $spacing-md;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: flex-end;
+    margin-top: $spacing-lg;
+    padding-top: $spacing-lg;
+    border-top: 1px solid $border-color;
+  }
+}
+
+.no-results {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xl * 2;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 4rem;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+// Responsive
+@include mobile {
+  .page-container {
+    padding: $spacing-md;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-md;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .form-card {
+    padding: $spacing-md;
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

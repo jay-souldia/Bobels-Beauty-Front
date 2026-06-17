@@ -1,0 +1,77 @@
+<div class="register-card">
+  <p-card>
+    <div class="register-header">
+      <h1>Créer un compte</h1>
+      <p>Rejoignez Bobel's Beauty</p>
+    </div>
+
+    @if (errorMessage()) {
+      <p-message severity="error" styleClass="w-full mb-3">{{ errorMessage() }}</p-message>
+    }
+    @if (successMessage()) {
+      <p-message severity="success" styleClass="w-full mb-3">{{ successMessage() }}</p-message>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="name-row">
+        <div>
+          <p-floatLabel class="w-full">
+            <input pInputText id="firstName" formControlName="firstName" class="w-full" autocomplete="given-name" />
+            <label for="firstName">Prénom</label>
+          </p-floatLabel>
+          @if (fieldError('firstName')) { <small class="text-red-500">{{ fieldError('firstName') }}</small> }
+        </div>
+        <div>
+          <p-floatLabel class="w-full">
+            <input pInputText id="lastName" formControlName="lastName" class="w-full" autocomplete="family-name" />
+            <label for="lastName">Nom</label>
+          </p-floatLabel>
+          @if (fieldError('lastName')) { <small class="text-red-500">{{ fieldError('lastName') }}</small> }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <p-floatLabel class="w-full">
+          <input pInputText id="email" type="email" formControlName="email" class="w-full" autocomplete="email" />
+          <label for="email">Email</label>
+        </p-floatLabel>
+        @if (fieldError('email')) { <small class="text-red-500">{{ fieldError('email') }}</small> }
+      </div>
+
+      <div class="form-row">
+        <p-floatLabel class="w-full">
+          <input pInputText id="phone" type="tel" formControlName="phoneNumber" class="w-full" autocomplete="tel" placeholder="Optionnel" />
+          <label for="phone">Téléphone</label>
+        </p-floatLabel>
+        @if (fieldError('phoneNumber')) { <small class="text-red-500">{{ fieldError('phoneNumber') }}</small> }
+      </div>
+
+      <div class="form-row">
+        <p-floatLabel class="w-full">
+          <p-password id="password" formControlName="password" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full" autocomplete="new-password" />
+          <label for="password">Mot de passe</label>
+        </p-floatLabel>
+        @if (fieldError('password')) { <small class="text-red-500">{{ fieldError('password') }}</small> }
+      </div>
+
+      <div class="form-row">
+        <p-floatLabel class="w-full">
+          <p-password id="confirmPassword" formControlName="confirmPassword" [feedback]="false" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full" autocomplete="new-password" />
+          <label for="confirmPassword">Confirmer le mot de passe</label>
+        </p-floatLabel>
+        @if (fieldError('confirmPassword')) { <small class="text-red-500">{{ fieldError('confirmPassword') }}</small> }
+      </div>
+
+      @if (loading()) {
+        <div class="flex-center" style="height:48px;"><p-progressSpinner [style]="{width:'40px',height:'40px'}" strokeWidth="4"/></div>
+      } @else {
+        <p-button type="submit" label="Créer mon compte" icon="pi pi-user-plus" class="w-full" [style]="{'background':'linear-gradient(135deg,#667eea,#764ba2)','border':'none','width':'100%'}" />
+      }
+    </form>
+
+    <div class="text-center mt-3">
+      <span style="color:#666;font-size:0.9rem;">Déjà un compte ? </span>
+      <a routerLink="/auth/login" class="nav-link">Se connecter</a>
+    </div>
+  </p-card>
+</div>

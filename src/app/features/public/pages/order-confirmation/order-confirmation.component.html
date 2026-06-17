@@ -1,0 +1,44 @@
+<div class="confirm-page">
+
+  @if (orderResource.isLoading()) {
+    <div class="confirm-loading"><p-progressSpinner strokeWidth="4"></p-progressSpinner></div>
+  } @else if (orderResource.value(); as order) {
+    <div class="confirm-card">
+      <i class="pi pi-check-circle confirm-icon"></i>
+      <h1>Commande confirmée !</h1>
+      <p class="confirm-sub">Merci pour votre achat. Un email de confirmation vous a été envoyé.</p>
+
+      <div class="confirm-number">
+        <span class="label">Numéro de commande</span>
+        <span class="value">{{ order.orderNumber }}</span>
+      </div>
+
+      <div class="confirm-items">
+        @for (item of order.orderItems; track item.id) {
+          <div class="confirm-item">
+            <span>{{ item.productName }} × {{ item.quantity }}</span>
+            <span>{{ item.priceAtPurchase * item.quantity | number:'1.2-2' }} €</span>
+          </div>
+        }
+      </div>
+
+      <p-divider></p-divider>
+
+      <div class="confirm-total">
+        <span>Total payé</span>
+        <span class="total-amount">{{ order.totalAmount | number:'1.2-2' }} €</span>
+      </div>
+
+      <div class="confirm-actions">
+        <p-button label="Mes commandes" icon="pi pi-list" routerLink="/mon-compte/commandes"
+          severity="secondary" [outlined]="true"></p-button>
+        <p-button label="Retour à la boutique" icon="pi pi-shopping-bag" routerLink="/boutique"></p-button>
+      </div>
+    </div>
+  } @else {
+    <div class="text-center py-8">
+      <p class="text-color-secondary mb-4">Commande introuvable.</p>
+      <p-button label="Retour à la boutique" routerLink="/boutique" severity="secondary" [outlined]="true"></p-button>
+    </div>
+  }
+</div>

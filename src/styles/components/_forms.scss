@@ -1,0 +1,92 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+/* ── Dark Mode Forms ── */
+.form-container {
+  max-width: 500px;
+  margin: $spacing-xl auto;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  backdrop-filter: blur(16px);
+}
+
+.form-group {
+  margin-bottom: $spacing-lg;
+
+  label {
+    display: block;
+    margin-bottom: $spacing-sm;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: $radius-md;
+    font-size: 1rem;
+    color: #FFFFFF;
+    @include transition(border-color 0.25s, box-shadow 0.25s);
+
+    &::placeholder { color: rgba(255,255,255,0.35); }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba(127,90,240,0.15);
+      background: rgba(255,255,255,0.08);
+    }
+
+    &.error { border-color: $error-color; }
+  }
+
+  textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .error-message {
+    color: $error-color;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+  }
+}
+
+/* ── Alert messages dark ── */
+.alert {
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+  backdrop-filter: blur(8px);
+
+  &.alert-success {
+    background: rgba(44,182,125,0.12);
+    color: #2CB67D;
+    border-left: 3px solid #2CB67D;
+  }
+
+  &.alert-error {
+    background: rgba(255,77,77,0.12);
+    color: #FF4D4D;
+    border-left: 3px solid #FF4D4D;
+  }
+
+  &.alert-warning {
+    background: rgba(255,184,0,0.12);
+    color: #FFB800;
+    border-left: 3px solid #FFB800;
+  }
+
+  &.alert-info {
+    background: rgba(127,90,240,0.12);
+    color: #7F5AF0;
+    border-left: 3px solid #7F5AF0;
+  }
+}

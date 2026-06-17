@@ -1,0 +1,117 @@
+<p-toast position="top-right"></p-toast>
+<div class="page-container">
+  <div class="page-header flex align-items-center gap-3 mb-6">
+    <p-button icon="pi pi-arrow-left" severity="secondary" [outlined]="true" [rounded]="true"
+      (onClick)="router.navigate(['/admin'])" pTooltip="Retour au tableau de bord" />
+    <h1 class="text-3xl font-bold m-0">Gestion des Produits</h1>
+  </div>
+
+  @if (showForm()) {
+  <p-card styleClass="mb-6 shadow-sm">
+    <ng-template pTemplate="title">
+      <h2 class="m-0 text-xl font-medium">{{ isEditMode() ? 'Modifier le produit' : 'Nouveau produit' }}</h2>
+    </ng-template>
+
+    <form [formGroup]="productForm" (ngSubmit)="saveProduct()" class="mt-4">
+      <div class="grid gap-4">
+
+        <div class="col-12 md:col-6">
+          <p-iftalabel>
+            <input pInputText id="name" formControlName="name" class="w-full" />
+            <label for="name">Nom du produit <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+          <small class="text-red-500 block mt-1">Le nom est requis (max 200 car.)</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-5">
+          <p-iftalabel>
+            <p-select id="productCategoryId" formControlName="productCategoryId"
+              [options]="categoriesResource.value() || []" optionLabel="name" optionValue="id"
+              styleClass="w-full" placeholder="Sélectionnez une catégorie"></p-select>
+            <label for="productCategoryId">Catégorie <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (productForm.get('productCategoryId')?.invalid && productForm.get('productCategoryId')?.touched) {
+          <small class="text-red-500 block mt-1">La catégorie est requise</small>
+          }
+        </div>
+
+        <div class="col-12">
+          <p-iftalabel>
+            <textarea pTextarea id="description" formControlName="description" [rows]="3" class="w-full"></textarea>
+            <label for="description">Description</label>
+          </p-iftalabel>
+        </div>
+
+        <div class="col-12 md:col-3">
+          <p-iftalabel>
+            <p-inputNumber id="price" formControlName="price" mode="currency" currency="EUR" locale="fr-FR"
+              styleClass="w-full" />
+            <label for="price">Prix <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (productForm.get('price')?.invalid && productForm.get('price')?.touched) {
+          <small class="text-red-500 block mt-1">Prix invalide</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-3">
+          <p-iftalabel>
+            <p-inputNumber id="stockQuantity" formControlName="stockQuantity" styleClass="w-full" />
+            <label for="stockQuantity">Stock <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (productForm.get('stockQuantity')?.invalid && productForm.get('stockQuantity')?.touched) {
+          <small class="text-red-500 block mt-1">Stock invalide</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-3">
+          <p-iftalabel>
+            <input pInputText id="sku" formControlName="sku" class="w-full" />
+            <label for="sku">SKU</label>
+          </p-iftalabel>
+          @if (productForm.get('sku')?.invalid && productForm.get('sku')?.touched) {
+          <small class="text-red-500 block mt-1">Maximum 50 caractères</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-2">
+          <p-iftalabel>
+            <p-select id="isActive" formControlName="isActive" [options]="statusOptions"
+              optionLabel="label" optionValue="value" styleClass="w-full"></p-select>
+            <label for="isActive">Statut</label>
+          </p-iftalabel>
+        </div>
+
+      </div>
+
+      <div class="flex justify-content-end gap-3 mt-5 pt-3 border-top-1 px-surface-border">
+        <p-button label="Annuler" severity="secondary" [outlined]="true" (onClick)="cancelForm()"></p-button>
+        <p-button [label]="isEditMode() ? 'Mettre à jour' : 'Créer'" type="submit"></p-button>
+      </div>
+    </form>
+  </p-card>
+  }
+
+  @if (productsResource.isLoading() || categoriesResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (productsResource.error() || categoriesResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des données"></p-message>
+  } @else {
+  <div class="card">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="productsResource.value() || []"
+      [actions]="tableActions"
+      [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }"
+      [toolbar]="toolbarConfig"
+      [globalFilterFields]="['name', 'sku']"
+      [formVisible]="showForm()"
+      (newClicked)="showCreateForm()"
+      (deleteConfirmed)="onDeleteSelected($event)">
+    </app-data-table>
+  </div>
+  }
+</div>

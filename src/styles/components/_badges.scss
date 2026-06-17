@@ -1,0 +1,56 @@
+@use '../abstracts/variables' as *;
+
+/* ── Dark Mode Badges ── */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  &.badge-success {
+    background: rgba(44,182,125,0.15);
+    color: #2CB67D;
+    border: 1px solid rgba(44,182,125,0.3);
+  }
+
+  &.badge-warning {
+    background: rgba(255,184,0,0.15);
+    color: #FFB800;
+    border: 1px solid rgba(255,184,0,0.3);
+  }
+
+  &.badge-error {
+    background: rgba(255,77,77,0.15);
+    color: #FF4D4D;
+    border: 1px solid rgba(255,77,77,0.3);
+  }
+
+  &.badge-info {
+    background: rgba(127,90,240,0.15);
+    color: #7F5AF0;
+    border: 1px solid rgba(127,90,240,0.3);
+  }
+}
+
+/* Status badges dark */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+
+  &.status-pending    { background: rgba(255,184,0,0.15); color: #FFB800; border: 1px solid rgba(255,184,0,0.3); }
+  &.status-confirmed  { background: rgba(44,182,125,0.15); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
+  &.status-completed  { background: rgba(127,90,240,0.15); color: #7F5AF0; border: 1px solid rgba(127,90,240,0.3); }
+  &.status-cancelled  { background: rgba(255,77,77,0.15); color: #FF4D4D; border: 1px solid rgba(255,77,77,0.3); }
+  &.status-noshow     { background: rgba(255,77,77,0.15); color: #FF4D4D; border: 1px solid rgba(255,77,77,0.3); }
+  &.status-processing { background: rgba(127,90,240,0.15); color: #7F5AF0; border: 1px solid rgba(127,90,240,0.3); }
+  &.status-shipped    { background: rgba(44,182,125,0.12); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
+  &.status-delivered  { background: rgba(44,182,125,0.15); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
+  &.status-approved   { background: rgba(44,182,125,0.15); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
+  &.status-rejected   { background: rgba(255,77,77,0.15); color: #FF4D4D; border: 1px solid rgba(255,77,77,0.3); }
+}

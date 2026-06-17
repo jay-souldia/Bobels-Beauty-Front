@@ -1,0 +1,93 @@
+<div class="services-container">
+  <div class="header">
+    <h1>Nos Prestations</h1>
+    <p>Découvrez notre gamme complète de services beauté</p>
+  </div>
+
+  <div class="filters">
+    <p-select [options]="categoryOptions()" [ngModel]="selectedCategoryId()"
+      (ngModelChange)="selectedCategoryId.set($event)" optionLabel="name" optionValue="id"
+      placeholder="Filtrer par catégorie" [style]="{ width: '20rem' }"></p-select>
+
+    @if (selectedCategoryId()) {
+    <p-button icon="pi pi-times" label="Effacer le filtre" severity="secondary" (onClick)="clearFilter()"></p-button>
+    }
+  </div>
+
+  @if (isLoading()) {
+  <div class="loading">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (hasError()) {
+  <div class="error">
+    <i class="pi pi-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+    <p>Erreur lors du chargement des services. Veuillez réessayer.</p>
+    <p-button label="Réessayer" (onClick)="retryLoad()"></p-button>
+  </div>
+  } @else if (filteredServices().length === 0) {
+  <div class="empty-state">
+    <i class="pi pi-sparkles"></i>
+    <h3>Aucun service disponible</h3>
+    <p>Aucun service ne correspond à vos critères de recherche.</p>
+  </div>
+  } @else {
+  <div class="services-grid">
+    @for (service of filteredServices(); track service.id) {
+    <p-card [style]="{ 'height': '100%' }">
+      <ng-template pTemplate="header">
+        @if (service.imageUrl | imageUrl; as imgSrc) {
+          <img [src]="imgSrc" [alt]="service.name" class="card-image" />
+        } @else {
+          <div class="card-image-placeholder">
+            <i class="pi pi-sparkles"></i>
+          </div>
+        }
+      </ng-template>
+
+      <ng-template pTemplate="title">
+        {{ service.name }}
+      </ng-template>
+
+      <ng-template pTemplate="subtitle">
+        <p-tag severity="info" [value]="getCategoryName(service.serviceCategoryId)"></p-tag>
+      </ng-template>
+
+      <p class="service-description">
+        {{ service.description || 'Description non disponible' }}
+      </p>
+
+      <div class="service-info">
+        <div class="info-row">
+          <i class="pi pi-clock"></i>
+          <span>{{ service.durationMinutes }} minutes</span>
+        </div>
+
+        <div class="info-row">
+          <i class="pi pi-euro"></i>
+          <span class="price">{{ service.price | number:'1.2-2' }} €</span>
+        </div>
+
+        @if (service.averageRating && service.reviewCount) {
+        <div class="info-row">
+          <div class="rating">
+            <i class="pi pi-star-fill"></i>
+            <span>{{ service.averageRating | number:'1.1-1' }}</span>
+            <span class="text-sm font-normal">({{ service.reviewCount }} avis)</span>
+          </div>
+        </div>
+        }
+      </div>
+
+      <ng-template pTemplate="footer">
+        <div class="flex flex-col gap-2 mt-4">
+          <p-button label="Détails" icon="pi pi-info-circle" severity="secondary"
+            [routerLink]="['/prestations', service.id]" styleClass="w-full"></p-button>
+          <p-button label="Réserver" icon="pi pi-calendar-plus" [routerLink]="['/reserver', service.id]"
+            styleClass="w-full"></p-button>
+        </div>
+      </ng-template>
+    </p-card>
+    }
+  </div>
+  }
+</div>

@@ -1,0 +1,109 @@
+<div class="cart-page">
+  <div class="cart-page-header">
+    <h1>Mon panier</h1>
+    @if (cart.totalItems() > 0) {
+      <p class="cart-count">{{ cart.totalItems() }} article{{ cart.totalItems() > 1 ? 's' : '' }}</p>
+    }
+  </div>
+
+  @if (cart.items().length === 0) {
+    <div class="cart-page-empty">
+      <i class="pi pi-shopping-bag"></i>
+      <h2>Votre panier est vide</h2>
+      <p>Découvrez nos produits et ajoutez-en à votre panier.</p>
+      <p-button label="Voir la boutique" routerLink="/boutique" icon="pi pi-arrow-right" iconPos="right"></p-button>
+    </div>
+  } @else {
+    <div class="cart-page-layout">
+
+      <!-- Articles -->
+      <div class="cart-page-items">
+        @for (item of cart.items(); track item.product.id) {
+          <div class="cart-row">
+            <div class="cart-row-image">
+              @if (item.product.imageUrl) {
+                <img [src]="apiBase + item.product.imageUrl" [alt]="item.product.name" />
+              } @else {
+                <div class="cart-row-img-placeholder"><i class="pi pi-box"></i></div>
+              }
+            </div>
+
+            <div class="cart-row-info">
+              <h3 class="cart-row-name">{{ item.product.name }}</h3>
+              @if (item.product.productCategoryName) {
+                <p class="cart-row-cat">{{ item.product.productCategoryName }}</p>
+              }
+              <p class="cart-row-price">{{ item.product.price | number:'1.2-2' }} € / unité</p>
+            </div>
+
+            <div class="cart-row-qty">
+              <button class="qty-btn" (click)="cart.updateQuantity(item.product.id, item.quantity - 1)">−</button>
+              <span>{{ item.quantity }}</span>
+              <button class="qty-btn" (click)="cart.updateQuantity(item.product.id, item.quantity + 1)"
+                [disabled]="item.quantity >= item.product.stockQuantity">+</button>
+            </div>
+
+            <div class="cart-row-subtotal">
+              {{ item.product.price * item.quantity | number:'1.2-2' }} €
+            </div>
+
+            <button class="cart-row-remove" (click)="cart.removeItem(item.product.id)" title="Retirer">
+              <i class="pi pi-times"></i>
+            </button>
+          </div>
+        }
+
+        <div class="cart-page-back">
+          <p-button label="Continuer mes achats" icon="pi pi-arrow-left"
+            routerLink="/boutique" severity="secondary" [outlined]="true">
+          </p-button>
+          <p-button label="Vider le panier" icon="pi pi-trash"
+            severity="danger" [text]="true" (onClick)="cart.clear()">
+          </p-button>
+        </div>
+      </div>
+
+      <!-- Résumé commande -->
+      <div class="cart-page-summary">
+        <h2>Récapitulatif</h2>
+
+        <div class="summary-line">
+          <span>Sous-total ({{ cart.totalItems() }} art.)</span>
+          <span>{{ cart.itemsTotal() | number:'1.2-2' }} €</span>
+        </div>
+        <div class="summary-line">
+          <span>Livraison</span>
+          @if (cart.shippingFee() === 0) {
+            <span class="free-ship">Offerte ✓</span>
+          } @else {
+            <span>{{ cart.shippingFee() | number:'1.2-2' }} €</span>
+          }
+        </div>
+        @if (cart.shippingFee() > 0) {
+          <p class="ship-hint">
+            Encore {{ (SHIPPING_THRESHOLD - cart.itemsTotal()) | number:'1.2-2' }} € pour la livraison offerte
+          </p>
+        }
+
+        <p-divider></p-divider>
+
+        <div class="summary-total">
+          <span>Total TTC</span>
+          <span>{{ cart.grandTotal() | number:'1.2-2' }} €</span>
+        </div>
+
+        <p-button
+          label="Passer la commande"
+          icon="pi pi-arrow-right"
+          iconPos="right"
+          routerLink="/boutique/commander"
+          [style]="{'width':'100%','margin-top':'1rem'}">
+        </p-button>
+
+        <p class="secure-note">
+          <i class="pi pi-lock"></i> Paiement 100 % sécurisé via Stripe
+        </p>
+      </div>
+    </div>
+  }
+</div>

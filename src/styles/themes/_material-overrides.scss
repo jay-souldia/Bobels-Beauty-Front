@@ -1,0 +1,23 @@
+@use '../abstracts/variables' as *;
+
+/* Angular Material customization */
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-dialog-container {
+  border-radius: $radius-md !important;
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: $radius-md !important;
+}
+
+.mat-mdc-button,
+.mat-mdc-raised-button {
+  border-radius: $radius-md !important;
+}
+
+.mat-mdc-card {
+  border-radius: $radius-md !important;
+}

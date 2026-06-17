@@ -1,0 +1,113 @@
+<div class="dashboard-container">
+  <h1 class="text-3xl font-bold mb-6">Tableau de bord</h1>
+
+  <!-- Stats Grid avec composant réutilisable (qui devra aussi être mis à jour si nécessaire) -->
+  <app-stats-grid [stats]="dashboardStats"></app-stats-grid>
+
+  <!-- Recent Appointments Table -->
+  <p-card styleClass="mt-6 shadow-sm">
+    <ng-template pTemplate="title">
+      <div class="flex align-items-center mb-3">
+        Rendez-vous récents
+      </div>
+    </ng-template>
+
+    @if (appointmentsResource.isLoading()) {
+    <div class="flex justify-content-center p-5">
+      <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+    </div>
+    } @else if (appointmentsResource.error()) {
+    <p-message severity="error" text="Erreur lors du chargement des statistiques">
+    </p-message>
+    } @else if (appointmentsResource.value()?.length === 0) {
+    <div class="flex flex-column align-items-center justify-content-center p-5 text-gray-500">
+      <i class="pi pi-calendar-times" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+      <p class="m-0 text-xl">Aucun rendez-vous trouvé</p>
+    </div>
+    } @else {
+    <p-table [value]="appointmentsResource.value() || []" [responsiveLayout]="'scroll'"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Date</th>
+          <th>Heure</th>
+          <th>Client</th>
+          <th>Service</th>
+          <th>Statut</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-appointment>
+        <tr>
+          <td>{{ formatDate(appointment.appointmentDate) }}</td>
+          <td>{{ formatTime(appointment.startTime) }}</td>
+          <td class="font-medium">{{ getClientName(appointment) }}</td>
+          <td>{{ appointment.serviceName || 'N/A' }}</td>
+          <td>
+            <app-status-badge [status]="appointment.status" [statusType]="'appointment'">
+            </app-status-badge>
+          </td>
+          <td class="text-right">
+            <div class="flex justify-content-end gap-2">
+              <p-button icon="pi pi-eye" [rounded]="true" [text]="true" severity="info" pTooltip="Voir les détails"
+                tooltipPosition="bottom" (onClick)="viewAppointmentDetails(appointment)"></p-button>
+
+              @if (appointment.status === 'Pending') {
+              <p-button icon="pi pi-check" [rounded]="true" [text]="true" severity="success" pTooltip="Confirmer"
+                tooltipPosition="bottom" (onClick)="confirmAppointment(appointment)"></p-button>
+              }
+
+              @if (appointment.status !== 'Cancelled' && appointment.status !== 'Completed') {
+              <p-button icon="pi pi-times" [rounded]="true" [text]="true" severity="danger" pTooltip="Annuler"
+                tooltipPosition="bottom" (onClick)="cancelAppointment(appointment)"></p-button>
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+    }
+  </p-card>
+
+  <!-- Quick Links -->
+  <div class="mt-8">
+    <h2 class="text-2xl font-semibold mb-4 text-gray-800">Accès rapides</h2>
+    <div class="grid gap-3">
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-button label="Gérer les rendez-vous" icon="pi pi-calendar" styleClass="w-full text-left py-4 px-3"
+          severity="primary" [outlined]="true" (onClick)="navigateToAppointments()">
+        </p-button>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-button label="Gérer les services" icon="pi pi-briefcase" styleClass="w-full text-left py-4 px-3"
+          severity="primary" [outlined]="true" (onClick)="navigateToServices()">
+        </p-button>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-button label="Gérer les produits" icon="pi pi-shopping-bag" styleClass="w-full text-left py-4 px-3"
+          severity="primary" [outlined]="true" (onClick)="navigateToProducts()">
+        </p-button>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-button label="Gérer les formations" icon="pi pi-graduation-cap" styleClass="w-full text-left py-4 px-3"
+          severity="primary" [outlined]="true" (onClick)="navigateToFormations()">
+        </p-button>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-button label="Gérer les catégories" icon="pi pi-tag" styleClass="w-full text-left py-4 px-3"
+          severity="primary" [outlined]="true" (onClick)="navigateToCategories()">
+        </p-button>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-button label="Gérer les employés" icon="pi pi-users" styleClass="w-full text-left py-4 px-3"
+          severity="primary" [outlined]="true" (onClick)="navigateToEmployees()">
+        </p-button>
+      </div>
+    </div>
+  </div>
+</div>

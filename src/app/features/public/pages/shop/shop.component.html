@@ -1,0 +1,131 @@
+<div class="shop-container">
+  <div class="header">
+    <h1>Notre Boutique</h1>
+    <p>Découvrez notre sélection de produits de beauté</p>
+  </div>
+
+  <div class="filters">
+    <p-select [options]="categories()" [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)"
+      optionLabel="name" optionValue="id" placeholder="Filtrer par catégorie" [style]="{ width: '20rem' }"></p-select>
+
+    @if (selectedCategory()) {
+    <p-button icon="pi pi-times" label="Effacer le filtre" severity="secondary" (onClick)="clearFilter()"></p-button>
+    }
+  </div>
+
+  @if (productsResource.isLoading()) {
+  <div class="loading">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (productsResource.error()) {
+  <div class="error">
+    <i class="pi pi-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+    <p>Erreur lors du chargement des produits. Veuillez réessayer.</p>
+    <p-button label="Réessayer" (onClick)="retryLoad()"></p-button>
+  </div>
+  } @else if (filteredProducts().length === 0) {
+  <div class="empty-state">
+    <i class="pi pi-shopping-bag"></i>
+    <h3>Aucun produit disponible</h3>
+    <p>Aucun produit ne correspond à vos critères de recherche.</p>
+  </div>
+  } @else {
+  <div class="products-grid">
+    @for (product of filteredProducts(); track product.id) {
+    <p-card [style]="{ 'height': '100%' }">
+      <ng-template pTemplate="header">
+        @if (product.imageUrl | imageUrl; as imgSrc) {
+          <div class="product-image-wrapper">
+            <img [src]="imgSrc" [alt]="product.name" class="card-image" />
+            <div class="badge-container">
+              @if (isOutOfStock(product)) {
+              <p-tag severity="danger" value="Rupture de stock"></p-tag>
+              } @else if (isLowStock(product)) {
+              <p-tag severity="warn" value="Stock limité"></p-tag>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="product-image">
+            <i class="pi pi-shopping-bag"></i>
+            <div class="badge-container">
+              @if (isOutOfStock(product)) {
+              <p-tag severity="danger" value="Rupture de stock"></p-tag>
+              } @else if (isLowStock(product)) {
+              <p-tag severity="warn" value="Stock limité"></p-tag>
+              }
+            </div>
+          </div>
+        }
+      </ng-template>
+
+      <ng-template pTemplate="title">
+        {{ product.name }}
+      </ng-template>
+
+      <ng-template pTemplate="subtitle">
+        @if (product.category) {
+        <p-tag severity="info" [value]="product.category"></p-tag>
+        }
+      </ng-template>
+
+      <p class="product-description">
+        {{ product.description || 'Description non disponible' }}
+      </p>
+
+      <div class="product-info">
+        <div class="price-row">
+          <span class="price">{{ product.price | number:'1.2-2' }} €</span>
+
+          @if (product.averageRating && product.reviewCount) {
+          <div class="rating">
+            <i class="pi pi-star-fill"></i>
+            <span>{{ product.averageRating | number:'1.1-1' }}</span>
+            <span class="text-sm font-normal">({{ product.reviewCount }})</span>
+          </div>
+          }
+        </div>
+
+        <div class="stock-info" [class.stock-low]="isLowStock(product)"
+          [class.stock-ok]="!isOutOfStock(product) && !isLowStock(product)" [class.stock-out]="isOutOfStock(product)">
+          <i [class]="isOutOfStock(product) ? 'pi pi-ban' : 'pi pi-check-circle'"></i>
+          <span>{{ getStockLabel(product) }}</span>
+        </div>
+
+        @if (product.sku) {
+        <div class="stock-info">
+          <i class="pi pi-ticket"></i>
+          <span>SKU: {{ product.sku }}</span>
+        </div>
+        }
+
+        @if (product.weight) {
+        <div class="stock-info">
+          <i class="pi pi-box"></i>
+          <span>{{ product.weight }}g</span>
+        </div>
+        }
+      </div>
+
+      <ng-template pTemplate="footer">
+        <div class="card-actions">
+          <p-button
+            label="Détails"
+            icon="pi pi-eye"
+            severity="secondary"
+            [outlined]="true"
+            [routerLink]="['/boutique', product.id]">
+          </p-button>
+          <p-button
+            [label]="isOutOfStock(product) ? 'Indisponible' : 'Ajouter'"
+            icon="pi pi-shopping-cart"
+            [disabled]="isOutOfStock(product)"
+            (onClick)="cartService.addItem(product, 1)">
+          </p-button>
+        </div>
+      </ng-template>
+    </p-card>
+    }
+  </div>
+  }
+</div>

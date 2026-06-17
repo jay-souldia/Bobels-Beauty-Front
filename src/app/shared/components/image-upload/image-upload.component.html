@@ -1,0 +1,76 @@
+<div class="image-upload-container">
+
+  <!-- Zone de drop / prévisualisation -->
+  <div
+    class="drop-zone"
+    [class.drop-zone--active]="isDragOver()"
+    [class.drop-zone--has-image]="displayUrl()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    (click)="displayUrl() ? null : triggerFileInput(fileInput)"
+    [style.cursor]="displayUrl() ? 'default' : 'pointer'"
+  >
+    <!-- Spinner pendant l'upload -->
+    @if (isUploading()) {
+      <div class="upload-overlay">
+        <div class="spinner"></div>
+        <span>Optimisation en cours…</span>
+      </div>
+    }
+
+    <!-- Image prévisualisée -->
+    @if (displayUrl() && !isUploading()) {
+      <div class="image-preview">
+        <img [src]="displayUrl() | imageUrl" alt="Aperçu" class="preview-img" />
+        <div class="image-actions">
+          <button type="button" class="btn-change" (click)="triggerFileInput(fileInput)">
+            <i class="pi pi-pencil"></i> Changer
+          </button>
+          <button type="button" class="btn-remove" (click)="removeImage()">
+            <i class="pi pi-trash"></i> Supprimer
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Placeholder (aucune image) -->
+    @if (!displayUrl() && !isUploading()) {
+      <div class="drop-placeholder">
+        <i class="pi pi-image drop-icon"></i>
+        <p class="drop-title">Glissez une image ici</p>
+        <p class="drop-subtitle">ou</p>
+        <button type="button" class="btn-browse" (click)="triggerFileInput(fileInput)">
+          Parcourir…
+        </button>
+        <p class="drop-hint">{{ fileSizeLabel }}</p>
+      </div>
+    }
+  </div>
+
+  <!-- Input fichier caché -->
+  <input
+    #fileInput
+    type="file"
+    accept="image/jpeg,image/png,image/webp,image/gif"
+    class="file-input-hidden"
+    (change)="onFileSelected($event)"
+  />
+
+  <!-- Message d'erreur -->
+  @if (errorMessage()) {
+    <div class="upload-error">
+      <i class="pi pi-exclamation-triangle"></i>
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <!-- Badge optimisation -->
+  @if (displayUrl() && !isUploading()) {
+    <div class="optimization-badge">
+      <i class="pi pi-check-circle"></i>
+      Image optimisée · WebP · max 800px
+    </div>
+  }
+
+</div>

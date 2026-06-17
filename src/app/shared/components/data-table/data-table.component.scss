@@ -1,0 +1,71 @@
+// Les styles principaux des tables sont dans styles/components/_tables.scss
+// Ce fichier contient les styles spécifiques au composant DataTable
+
+@use '../../../../styles/abstracts/variables' as *;
+@use '../../../../styles/abstracts/mixins' as *;
+
+.table-container {
+  overflow-x: auto;
+  background: $white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+}
+
+.data-table {
+  width: 100%;
+
+  .mat-mdc-header-cell {
+    background: $background;
+    font-weight: 600;
+    color: $text-primary;
+    padding: $spacing-md $spacing-sm;
+  }
+
+  .mat-mdc-cell {
+    padding: $spacing-md $spacing-sm;
+    color: $text-primary;
+  }
+
+  .mat-mdc-row {
+    @include transition(background-color 0.2s);
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: $spacing-xs;
+    align-items: center;
+
+    button {
+      mat-icon {
+        font-size: 1.25rem;
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+  }
+}
+
+mat-paginator {
+  background: $white;
+  border-top: 1px solid $border-color;
+}
+
+// Responsive
+@include mobile {
+  .data-table {
+    .mat-mdc-header-cell,
+    .mat-mdc-cell {
+      padding: $spacing-sm $spacing-xs;
+      font-size: 0.875rem;
+    }
+
+    .action-buttons {
+      flex-direction: column;
+      gap: $spacing-xs;
+    }
+  }
+}

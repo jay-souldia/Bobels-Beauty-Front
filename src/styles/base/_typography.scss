@@ -1,0 +1,27 @@
+@use '../abstracts/variables' as *;
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $text-primary;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  margin-bottom: $spacing-md;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: $text-primary;
+}
+
+p { margin-bottom: $spacing-md; }
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color 0.25s;
+
+  &:hover { color: $accent-color; }
+}

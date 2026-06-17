@@ -1,0 +1,17 @@
+<p-card class="h-full">
+  <div style="display:flex;align-items:center;gap:1rem;">
+    @if (icon()) {
+      <i [class]="'pi ' + icon()" style="font-size:2rem;color:var(--primary-color);"></i>
+    }
+    <div>
+      <div style="font-size:0.85rem;color:var(--text-secondary);">{{ title() }}</div>
+      <div style="font-size:1.8rem;font-weight:700;color:var(--text-primary);">{{ value() }}</div>
+      @if (trend()) {
+        <div [style.color]="trend()!.direction === 'up' ? '#4caf50' : '#f44336'" style="font-size:0.8rem;">
+          <i [class]="trend()!.direction === 'up' ? 'pi pi-arrow-up' : 'pi pi-arrow-down'"></i>
+          {{ trend()!.value }}%
+        </div>
+      }
+    </div>
+  </div>
+</p-card>

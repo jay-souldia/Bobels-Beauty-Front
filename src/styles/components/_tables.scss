@@ -1,0 +1,74 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+/* ── Dark Tables ── */
+.table-container {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: $radius-lg;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    background: rgba(127,90,240,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    th {
+      padding: $spacing-md;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.18s;
+
+      &:hover { background: rgba(127,90,240,0.06); }
+      &:last-child { border-bottom: none; }
+
+      td {
+        padding: $spacing-md;
+        color: rgba(255,255,255,0.8);
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+/* Data table */
+.data-table {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  .mat-mdc-header-cell {
+    background: rgba(255,255,255,0.04);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .mat-mdc-row {
+    color: rgba(255,255,255,0.8);
+    &:hover { background: rgba(127,90,240,0.06); }
+  }
+
+  .mat-mdc-cell {
+    padding: $spacing-md $spacing-sm;
+    color: rgba(255,255,255,0.8);
+  }
+}

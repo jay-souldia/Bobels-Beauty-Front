@@ -1,0 +1,100 @@
+<p-toast></p-toast>
+<div class="product-detail-container">
+
+  @if (productResource.isLoading()) {
+    <div class="loading-state">
+      <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+    </div>
+  } @else if (productResource.error()) {
+    <div class="error-state text-center py-8">
+      <i class="pi pi-exclamation-triangle text-orange-400 mb-3" style="font-size:3rem;display:block"></i>
+      <p class="text-color-secondary mb-4">Produit introuvable.</p>
+      <p-button label="Retour à la boutique" routerLink="/boutique" severity="secondary" [outlined]="true"></p-button>
+    </div>
+  } @else if (productResource.value(); as product) {
+
+    <!-- Fil d'Ariane -->
+    <nav class="breadcrumb">
+      <a routerLink="/boutique">Boutique</a>
+      <i class="pi pi-chevron-right"></i>
+      <span>{{ product.name }}</span>
+    </nav>
+
+    <div class="product-layout">
+
+      <!-- Image -->
+      <div class="product-image-wrapper">
+        @if (product.imageUrl | imageUrl; as imgSrc) {
+          <img [src]="imgSrc" [alt]="product.name" class="product-image" />
+        } @else {
+          <div class="product-image-placeholder">
+            <i class="pi pi-box"></i>
+          </div>
+        }
+        @if (product.stockQuantity === 0) {
+          <span class="out-of-stock-badge">Rupture de stock</span>
+        } @else if (product.stockQuantity <= 5) {
+          <span class="low-stock-badge">Plus que {{ product.stockQuantity }} en stock</span>
+        }
+      </div>
+
+      <!-- Infos -->
+      <div class="product-info">
+        @if (product.productCategoryName) {
+          <p class="product-category">{{ product.productCategoryName }}</p>
+        }
+        <h1 class="product-name">{{ product.name }}</h1>
+
+        <div class="product-price">{{ product.price | number:'1.2-2' }} €</div>
+
+        @if (product.description) {
+          <p class="product-description">{{ product.description }}</p>
+        }
+
+        @if (product.sku) {
+          <p class="product-sku">Référence : <strong>{{ product.sku }}</strong></p>
+        }
+
+        <p-divider></p-divider>
+
+        <!-- Sélecteur de quantité -->
+        @if (product.stockQuantity > 0 && product.isActive) {
+          <div class="quantity-row">
+            <label class="qty-label">Quantité</label>
+            <div class="qty-controls">
+              <button class="qty-btn" (click)="decrement()" [disabled]="qty() <= 1">−</button>
+              <span class="qty-value">{{ qty() }}</span>
+              <button class="qty-btn" (click)="increment()" [disabled]="qty() >= product.stockQuantity">+</button>
+            </div>
+          </div>
+
+          <p-button
+            label="Ajouter au panier"
+            icon="pi pi-shopping-cart"
+            iconPos="right"
+            class="w-full mt-4"
+            [style]="{'width':'100%'}"
+            (onClick)="addToCart(product)">
+          </p-button>
+        } @else {
+          <p-button
+            label="Produit indisponible"
+            [disabled]="true"
+            severity="secondary"
+            [style]="{'width':'100%'}">
+          </p-button>
+        }
+
+        <p-button
+          label="Retour à la boutique"
+          icon="pi pi-arrow-left"
+          severity="secondary"
+          [outlined]="true"
+          class="mt-3"
+          [style]="{'width':'100%'}"
+          routerLink="/boutique">
+        </p-button>
+      </div>
+    </div>
+  }
+</div>

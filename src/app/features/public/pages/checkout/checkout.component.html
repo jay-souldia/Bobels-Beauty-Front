@@ -1,0 +1,110 @@
+<p-toast></p-toast>
+<div class="checkout-page">
+
+  <nav class="checkout-breadcrumb">
+    <a routerLink="/boutique/panier"><i class="pi pi-arrow-left"></i> Panier</a>
+  </nav>
+
+  <h1 class="checkout-title">Finaliser la commande</h1>
+
+  @if (cart.items().length === 0) {
+    <div class="text-center py-8">
+      <p class="text-color-secondary mb-4">Votre panier est vide.</p>
+      <p-button label="Retour à la boutique" routerLink="/boutique" severity="secondary" [outlined]="true"></p-button>
+    </div>
+  } @else {
+    <div class="checkout-layout">
+
+      <!-- Formulaire gauche -->
+      <div class="checkout-form-col">
+
+        <!-- Livraison -->
+        <section class="checkout-section">
+          <h2>Adresse de livraison</h2>
+          <form [formGroup]="form">
+            <div class="checkout-field">
+              <p-iftalabel>
+                <input pInputText id="shippingAddress" formControlName="shippingAddress" class="w-full" />
+                <label for="shippingAddress">Adresse complète <span class="req">*</span></label>
+              </p-iftalabel>
+              @if (form.get('shippingAddress')?.invalid && form.get('shippingAddress')?.touched) {
+                <small class="field-err">L'adresse est obligatoire.</small>
+              }
+            </div>
+            <div class="checkout-field">
+              <p-iftalabel>
+                <textarea pTextarea id="notes" formControlName="notes" [rows]="2" class="w-full"></textarea>
+                <label for="notes">Notes (optionnel)</label>
+              </p-iftalabel>
+            </div>
+          </form>
+        </section>
+
+        <!-- Paiement Stripe -->
+        <section class="checkout-section">
+          <h2>Informations de paiement</h2>
+          <p class="stripe-info">
+            <i class="pi pi-lock"></i> Paiement sécurisé via Stripe — vos données ne transitent pas par nos serveurs.
+          </p>
+
+          @if (!stripeReady()) {
+            <div class="stripe-loading">
+              <i class="pi pi-spin pi-spinner"></i> Chargement du module de paiement...
+            </div>
+          }
+
+          <!-- Stripe Card Element monté ici -->
+          <div id="stripe-card-element" [class.hidden]="!stripeReady()"></div>
+          @if (stripeError()) {
+            <small class="field-err mt-2">{{ stripeError() }}</small>
+          }
+        </section>
+      </div>
+
+      <!-- Résumé droite -->
+      <div class="checkout-summary-col">
+        <div class="checkout-summary-box">
+          <h2>Récapitulatif</h2>
+
+          @for (item of cart.items(); track item.product.id) {
+            <div class="summary-item">
+              <span class="summary-item-name">{{ item.product.name }} × {{ item.quantity }}</span>
+              <span>{{ item.product.price * item.quantity | number:'1.2-2' }} €</span>
+            </div>
+          }
+
+          <p-divider></p-divider>
+
+          <div class="summary-line">
+            <span>Sous-total</span>
+            <span>{{ cart.itemsTotal() | number:'1.2-2' }} €</span>
+          </div>
+          <div class="summary-line">
+            <span>Livraison</span>
+            @if (cart.shippingFee() === 0) {
+              <span class="free-ship">Offerte</span>
+            } @else {
+              <span>{{ cart.shippingFee() | number:'1.2-2' }} €</span>
+            }
+          </div>
+          <p-divider></p-divider>
+          <div class="summary-total">
+            <span>Total TTC</span>
+            <span>{{ cart.grandTotal() | number:'1.2-2' }} €</span>
+          </div>
+
+          <p-button
+            [label]="paying() ? 'Traitement...' : 'Payer ' + (cart.grandTotal() | number:'1.2-2') + ' €'"
+            icon="pi pi-lock"
+            iconPos="right"
+            [loading]="paying()"
+            [disabled]="paying() || !stripeReady() || form.invalid"
+            [style]="{'width':'100%','margin-top':'1.25rem'}"
+            (onClick)="onPay()">
+          </p-button>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

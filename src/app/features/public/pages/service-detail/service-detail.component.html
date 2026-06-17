@@ -1,0 +1,128 @@
+<div class="detail-container">
+  <div class="back-button">
+    <p-button label="Retour aux prestations" icon="pi pi-arrow-left" severity="secondary" [text]="true"
+      (onClick)="goBack()"></p-button>
+  </div>
+
+  @if (serviceResource.isLoading()) {
+  <div class="loading">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (serviceResource.error() || !serviceId()) {
+  <div class="error">
+    <i class="pi pi-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+    <p>{{ !serviceId() ? 'ID du service manquant' : 'Erreur lors du chargement du service.' }}</p>
+    <p-button label="Retour" (onClick)="goBack()"></p-button>
+  </div>
+  } @else if (serviceResource.value(); as service) {
+  @if (service.imageUrl | imageUrl; as imgSrc) {
+  <div class="service-hero-image">
+    <img [src]="imgSrc" [alt]="service.name" />
+  </div>
+  }
+
+  <div class="service-header">
+    <div class="service-info">
+      <h1 class="service-title">{{ service.name }}</h1>
+      @if (service.serviceCategoryName) {
+      <p class="service-category">
+        <p-tag severity="info" [value]="service.serviceCategoryName"></p-tag>
+      </p>
+      }
+    </div>
+  </div>
+
+  <div class="service-details">
+    <div class="detail-item">
+      <i class="pi pi-clock"></i>
+      <span class="detail-label">Durée</span>
+      <span class="detail-value">{{ service.durationMinutes }} min</span>
+    </div>
+
+    <div class="detail-item">
+      <i class="pi pi-euro"></i>
+      <span class="detail-label">Prix</span>
+      <span class="detail-value price">{{ service.price | number:'1.2-2' }} €</span>
+    </div>
+
+    @if (service.averageRating) {
+    <div class="detail-item">
+      <i class="pi pi-star-fill"></i>
+      <span class="detail-label">Note</span>
+      <span class="detail-value">{{ service.averageRating | number:'1.1-1' }} / 5</span>
+    </div>
+    }
+  </div>
+
+  @if (service.description) {
+  <div class="service-description">
+    <h3>Description</h3>
+    <p>{{ service.description }}</p>
+  </div>
+  }
+
+  <div class="action-buttons">
+    <p-button label="Réserver ce service" icon="pi pi-calendar-plus" size="large" (onClick)="bookService()"
+      styleClass="w-full md:w-auto"></p-button>
+
+    <p-button label="Voir tous les services" icon="pi pi-list" severity="secondary" size="large" [outlined]="true"
+      [routerLink]="['/prestations']" styleClass="w-full md:w-auto"></p-button>
+  </div>
+
+  <p-divider></p-divider>
+
+  <div class="reviews-section">
+    <div class="reviews-header">
+      <h3>Avis clients</h3>
+      @if (service.averageRating && service.reviewCount) {
+      <div class="rating-summary">
+        <i class="pi pi-star-fill"></i>
+        <span class="rating-value">{{ service.averageRating | number:'1.1-1' }}</span>
+        <span class="rating-count">({{ service.reviewCount }} avis)</span>
+      </div>
+      }
+    </div>
+
+    @if (reviewsResource.isLoading()) {
+    <div class="flex justify-content-center p-4">
+      <p-progressSpinner strokeWidth="4" styleClass="w-3rem h-3rem"></p-progressSpinner>
+    </div>
+    } @else if (reviewsResource.value() && reviewsResource.value()!.length > 0) {
+    <div class="reviews-list">
+      @for (review of reviewsResource.value(); track review.id) {
+      <div class="review-card">
+        <div class="review-header">
+          <div class="flex items-center gap-2">
+            <span class="reviewer-name">
+              {{ review.customerFirstName }} {{ review.customerLastName }}
+            </span>
+            @if (review.isVerifiedPurchase) {
+            <p-tag severity="success" value="Vérifié" rounded="true" styleClass="text-xs px-2"></p-tag>
+            }
+          </div>
+          <span class="review-date">{{ formatDate(review.reviewDate) }}</span>
+        </div>
+
+        <div class="review-rating">
+          @for (star of getRatingArray(review.rating); track $index) {
+          <i class="pi" [ngClass]="star ? 'pi-star-fill' : 'pi-star'"></i>
+          }
+        </div>
+
+        @if (review.comment) {
+        <p class="review-comment">
+          {{ review.comment }}
+        </p>
+        }
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="no-reviews">
+      <i class="pi pi-comment"></i>
+      <p>Aucun avis pour ce service pour le moment.</p>
+    </div>
+    }
+  </div>
+  }
+</div>

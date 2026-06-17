@@ -1,0 +1,75 @@
+<p-toast></p-toast>
+<div class="page-container">
+  <div class="page-header flex align-items-center gap-3 mb-6">
+    <p-button icon="pi pi-arrow-left" severity="secondary" [outlined]="true" [rounded]="true"
+      (onClick)="router.navigate(['/admin'])" pTooltip="Retour au tableau de bord" />
+    <h1 class="text-3xl font-bold m-0">Gestion des Rendez-vous</h1>
+  </div>
+
+  <app-stats-grid [stats]="stats()"></app-stats-grid>
+
+  <!-- Filtres -->
+  <p-card styleClass="mt-6 mb-4 shadow-sm">
+    <ng-template pTemplate="title">
+      <h3 class="m-0 text-xl font-medium">Filtres</h3>
+    </ng-template>
+
+    <form [formGroup]="filterForm" class="grid gap-3 align-items-center mt-2">
+      <div class="col-12 md:col-6 lg:col-2">
+        <p-iftalabel>
+          <p-datepicker id="startDate" formControlName="startDate" dateFormat="dd/mm/yy"
+            [showIcon]="true" styleClass="w-full"></p-datepicker>
+          <label for="startDate">Date début</label>
+        </p-iftalabel>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-2">
+        <p-iftalabel>
+          <p-datepicker id="endDate" formControlName="endDate" dateFormat="dd/mm/yy"
+            [showIcon]="true" styleClass="w-full"></p-datepicker>
+          <label for="endDate">Date fin</label>
+        </p-iftalabel>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-iftalabel>
+          <p-select id="status" formControlName="status" [options]="statusOptions"
+            optionLabel="label" optionValue="value" styleClass="w-full"
+            placeholder="Sélectionnez un statut"></p-select>
+          <label for="status">Statut</label>
+        </p-iftalabel>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <p-iftalabel>
+          <input pInputText id="searchTerm" formControlName="searchTerm" class="w-full" />
+          <label for="searchTerm"><i class="pi pi-search mr-1"></i>Rechercher (Client/Service)</label>
+        </p-iftalabel>
+      </div>
+
+      <div class="col-12 flex justify-content-end">
+        <p-button label="Réinitialiser" icon="pi pi-filter-slash" severity="secondary" [outlined]="true"
+          (onClick)="resetFilters()">
+        </p-button>
+      </div>
+    </form>
+  </p-card>
+
+  @if (appointmentsResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (appointmentsResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des rendez-vous"></p-message>
+  } @else {
+  <div class="card">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="filteredAppointments()"
+      [actions]="tableActions"
+      [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }"
+      statusType="appointment">
+    </app-data-table>
+  </div>
+  }
+</div>

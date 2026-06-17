@@ -1,0 +1,6 @@
+<div class="loading-container">
+  <p-progressSpinner [style]="{ width: spinnerSize(), height: spinnerSize() }" strokeWidth="4"/>
+  @if (message()) {
+    <p style="color:var(--text-secondary);margin-top:0.5rem;">{{ message() }}</p>
+  }
+</div>

@@ -1,0 +1,81 @@
+<p-toast position="top-right"></p-toast>
+<div class="page-container">
+  <div class="page-header mb-6">
+    <h1 class="text-3xl font-bold m-0">Gestion des Catégories</h1>
+  </div>
+
+  @if (showForm()) {
+  <p-card styleClass="mb-6 shadow-sm">
+    <ng-template pTemplate="title">
+      <h2 class="m-0 text-xl font-medium">{{ isEditMode() ? 'Modifier la catégorie' : 'Nouvelle catégorie' }}</h2>
+    </ng-template>
+
+    <form [formGroup]="categoryForm" (ngSubmit)="saveCategory()" class="mt-4">
+      <div class="grid gap-4">
+
+        <div class="col-12 md:col-6">
+          <p-iftalabel>
+            <input pInputText id="name" formControlName="name" class="w-full" />
+            <label for="name">Nom de la catégorie <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched) {
+          <small class="text-red-500 block mt-1">Le nom est requis (max 200 car.)</small>
+          }
+        </div>
+
+        <div class="col-12 md:col-3">
+          <p-iftalabel>
+            <input pInputText id="iconName" formControlName="iconName" class="w-full" />
+            <label for="iconName">Icône (ex: pi-star)</label>
+          </p-iftalabel>
+        </div>
+
+        <div class="col-12 md:col-3">
+          <p-iftalabel>
+            <p-inputNumber id="displayOrder" formControlName="displayOrder" styleClass="w-full" [min]="0" />
+            <label for="displayOrder">Ordre d'affichage <span class="text-red-500">*</span></label>
+          </p-iftalabel>
+          @if (categoryForm.get('displayOrder')?.invalid && categoryForm.get('displayOrder')?.touched) {
+          <small class="text-red-500 block mt-1">L'ordre doit être un nombre positif</small>
+          }
+        </div>
+
+        <div class="col-12">
+          <p-iftalabel>
+            <textarea pTextarea id="description" formControlName="description" [rows]="3" class="w-full"></textarea>
+            <label for="description">Description</label>
+          </p-iftalabel>
+        </div>
+
+      </div>
+
+      <div class="flex justify-content-end gap-3 mt-5 pt-3 border-top-1 px-surface-border">
+        <p-button label="Annuler" severity="secondary" [outlined]="true" (onClick)="cancelForm()"></p-button>
+        <p-button [label]="isEditMode() ? 'Mettre à jour' : 'Créer'" type="submit"></p-button>
+      </div>
+    </form>
+  </p-card>
+  }
+
+  @if (categoriesResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (categoriesResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des catégories"></p-message>
+  } @else {
+  <div class="card">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="categoriesResource.value() || []"
+      [actions]="tableActions"
+      [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }"
+      [toolbar]="toolbarConfig"
+      [globalFilterFields]="['name', 'description']"
+      [formVisible]="showForm()"
+      (newClicked)="showCreateForm()"
+      (deleteConfirmed)="onDeleteSelected($event)">
+    </app-data-table>
+  </div>
+  }
+</div>

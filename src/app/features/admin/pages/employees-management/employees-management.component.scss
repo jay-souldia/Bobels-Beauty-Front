@@ -1,0 +1,10 @@
+// Styles hérités du thème global (glassmorphism dark)
+.page-container {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}

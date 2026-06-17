@@ -1,0 +1,154 @@
+<p-confirmdialog />
+
+@if (toolbar()) {
+<p-toolbar class="mb-6">
+  <ng-template #start>
+    <p-button [label]="toolbar()!.newLabel" icon="pi pi-plus" class="mr-2"
+      (onClick)="onNewClicked()" [disabled]="formVisible()" />
+    <p-button severity="danger" label="Supprimer" icon="pi pi-trash" outlined
+      (onClick)="onDeleteSelected()" [disabled]="!selectedRows?.length" />
+  </ng-template>
+  <ng-template #end>
+    @if (toolbar()!.showExport) {
+      <p-button label="Export" icon="pi pi-upload" severity="secondary"
+        (onClick)="dt?.exportCSV()" />
+    }
+  </ng-template>
+</p-toolbar>
+}
+
+<p-table
+  #dt
+  [value]="data()"
+  [rows]="pagination()?.pageSize ?? 10"
+  [rowsPerPageOptions]="pagination()?.pageSizeOptions ?? [10, 25, 50]"
+  [paginator]="!!pagination()"
+  [globalFilterFields]="globalFilterFields()"
+  [tableStyle]="{ 'min-width': '75rem' }"
+  [(selection)]="selectedRows"
+  [rowHover]="true"
+  [loading]="loading()"
+  dataKey="id"
+  currentPageReportTemplate="Affichage de {first} à {last} sur {totalRecords} entrées"
+  [showCurrentPageReport]="!!pagination()"
+>
+  <ng-template #caption>
+    @if (globalFilterFields().length) {
+    <div class="flex align-items-center justify-content-end">
+      <p-iconfield>
+        <p-inputicon class="pi pi-search" />
+        <input pInputText type="text"
+          (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          placeholder="Rechercher..." />
+      </p-iconfield>
+    </div>
+    }
+  </ng-template>
+
+  <ng-template #header>
+    <tr>
+      @if (toolbar()) { <th style="width: 3rem"><p-tableHeaderCheckbox /></th> }
+      @for (col of columns(); track col.key) {
+      <th [pSortableColumn]="col.sortable ? getKey(col) : ''"
+          [ngStyle]="col.minWidth ? { 'min-width': col.minWidth } : {}">
+        @if (col.sortable) {
+          <div class="flex align-items-center gap-2">
+            {{ col.label }} <p-sortIcon [field]="getKey(col)" />
+          </div>
+        } @else { {{ col.label }} }
+      </th>
+      }
+      @if (actions()?.length) { <th style="min-width: 10rem"></th> }
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-row>
+    <tr>
+      @if (toolbar()) { <td style="width: 3rem"><p-tableCheckbox [value]="row" /></td> }
+      @for (col of columns(); track col.key) {
+      <td [ngStyle]="col.minWidth ? { 'min-width': col.minWidth } : {}">
+        @switch (col.type) {
+
+          @case ('image') {
+            @if (col.src?.(row)) {
+              <img [src]="col.src!(row)!" [alt]="col.alt?.(row) || ''"
+                   class="rounded"
+                   [style.width]="col.imgSize ?? '56px'"
+                   [style.height]="col.imgSize ?? '56px'"
+                   style="object-fit:cover" />
+            } @else { <span class="text-color-secondary">—</span> }
+          }
+
+          @case ('avatar') {
+            @if (col.src?.(row)) {
+              <img [src]="col.src!(row)!" [alt]="col.alt?.(row) || ''"
+                   [style.width]="col.imgSize ?? '44px'"
+                   [style.height]="col.imgSize ?? '44px'"
+                   style="object-fit:cover;border-radius:50%" />
+            } @else {
+              <span [style.width]="col.imgSize ?? '44px'"
+                    [style.height]="col.imgSize ?? '44px'"
+                    style="border-radius:50%;background:linear-gradient(135deg,#7F5AF0,#2CB67D);
+                           display:inline-flex;align-items:center;justify-content:center;
+                           color:#fff;font-weight:700;font-size:0.85rem">
+                {{ col.initials?.(row) || '?' }}
+              </span>
+            }
+          }
+
+          @case ('tag') {
+            <p-tag [value]="col.tagLabel!(row)" [severity]="$any(col.severity!(row))" />
+          }
+
+          @case ('custom') {
+            <span [innerHTML]="col.customRenderer!(row)"></span>
+          }
+
+          @case ('icon') {
+            @if (col.iconClass?.(row)) {
+              <i [class]="col.iconClass!(row)" style="font-size:1.2rem"></i>
+            } @else { <span class="text-color-secondary">—</span> }
+          }
+
+          @case ('html') { <span [innerHTML]="col.html!(row)"></span> }
+
+          @case ('date') { {{ getValue(row, col.key) | date:'dd/MM/yyyy' }} }
+          @case ('time') { {{ formatTime(getValue(row, col.key)) }} }
+          @case ('currency') { {{ getValue(row, col.key) | currency:'EUR':'symbol':'1.2-2':'fr-FR' }} }
+          @case ('number') { {{ getValue(row, col.key) | number:'1.0-0' }} }
+
+          @case ('badge') {
+            <app-status-badge [status]="getValue(row, col.key)"
+              [statusType]="statusType() ?? 'appointment'" />
+          }
+
+          @default {
+            {{ col.valueGetter ? col.valueGetter(row) : getValue(row, col.key) }}
+          }
+        }
+      </td>
+      }
+
+      @if (actions()?.length) {
+      <td>
+        <div class="flex gap-2">
+          @for (action of getVisibleActions(row); track action.label) {
+            <p-button [icon]="'pi pi-' + action.icon" [pTooltip]="action.label"
+              [severity]="$any(getActionSeverity(action))" [rounded]="true" [outlined]="true"
+              size="small" (onClick)="onAction(action, row)" />
+          }
+        </div>
+      </td>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template #emptymessage>
+    <tr>
+      <td [attr.colspan]="totalCols" class="text-center p-5">
+        <i class="pi pi-inbox mb-3" style="font-size:3rem;display:block"></i>
+        <span class="text-color-secondary">Aucune donnée disponible.</span>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

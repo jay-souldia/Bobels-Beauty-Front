@@ -1,0 +1,30 @@
+<p-toast></p-toast>
+<div class="page-container">
+  <div class="page-header mb-6">
+    <h1 class="text-3xl font-bold m-0">Gestion des Commandes</h1>
+  </div>
+
+  <app-stats-grid [stats]="stats()"></app-stats-grid>
+
+  @if (ordersResource.isLoading()) {
+  <div class="flex justify-content-center p-5">
+    <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+  </div>
+  } @else if (ordersResource.error()) {
+  <p-message severity="error" text="Erreur lors du chargement des commandes"></p-message>
+  } @else {
+  <p-card styleClass="mt-6 shadow-sm">
+    <app-data-table [columns]="tableColumns" [data]="ordersResource.value() || []" [actions]="tableActions"
+      [loading]="false" [pagination]="{ pageSize: 10, pageSizeOptions: [5, 10, 25, 50] }" statusType="order"
+      (rowAction)="handleRowAction($event)">
+    </app-data-table>
+
+    @if (ordersResource.value()?.length === 0) {
+    <div class="text-center p-5 text-gray-500">
+      <i class="pi pi-shopping-bag mb-3" style="font-size: 3rem;"></i>
+      <p class="m-0 text-xl">Aucune commande trouvée</p>
+    </div>
+    }
+  </p-card>
+  }
+</div>

@@ -1,0 +1,11 @@
+// Les styles de stats-grid sont définis dans styles/layout/_grid.scss
+// Ce fichier peut rester minimal
+
+@use '../../../../styles/abstracts/variables' as *;
+@use '../../../../styles/abstracts/mixins' as *;
+
+.stats-grid {
+  // Les styles de base sont dans le fichier global _grid.scss
+  @include responsive-grid(200px, $spacing-md);
+  margin-bottom: $spacing-xl;
+}

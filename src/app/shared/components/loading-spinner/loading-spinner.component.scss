@@ -1,0 +1,24 @@
+@use '../../../../styles/abstracts/variables' as *;
+@use '../../../../styles/abstracts/mixins' as *;
+
+.spinner-container {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+
+  &.small {
+    padding: $spacing-sm;
+  }
+
+  &.large {
+    padding: $spacing-xl * 2;
+  }
+}
+
+.spinner-message {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.875rem;
+  text-align: center;
+  margin-top: $spacing-sm;
+}

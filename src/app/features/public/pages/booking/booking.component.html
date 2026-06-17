@@ -1,0 +1,493 @@
+<p-toast></p-toast>
+
+<!-- ── Dialog : confirmation de quitter ───────────────────────────────────── -->
+<p-dialog
+  [visible]="showLeaveDialog()"
+  (visibleChange)="showLeaveDialog.set($event)"
+  header="Quitter la réservation ?"
+  [modal]="true" [closable]="false" [draggable]="false"
+  [style]="{ width: '440px', maxWidth: '95vw' }">
+  <div class="flex align-items-start gap-3 py-2">
+    <i class="pi pi-exclamation-triangle text-orange-500 mt-1" style="font-size:1.8rem;flex-shrink:0"></i>
+    <div>
+      <p class="m-0 font-semibold text-lg">Réservation en cours</p>
+      <p class="m-0 mt-2 text-color-secondary line-height-3">
+        Si vous quittez cette page, toutes vos sélections seront perdues. Voulez-vous vraiment quitter ?
+      </p>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="flex justify-content-end gap-2">
+      <p-button label="Non, rester"  icon="pi pi-arrow-left" severity="secondary" (onClick)="onLeaveConfirm(false)"></p-button>
+      <p-button label="Oui, quitter" icon="pi pi-sign-out"  severity="danger"    (onClick)="onLeaveConfirm(true)"></p-button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- ── Dialog : ajouter une prestation ───────────────────────────────────── -->
+<p-dialog
+  [visible]="showAddDialog()"
+  (visibleChange)="showAddDialog.set($event)"
+  header="Ajouter une prestation"
+  [modal]="true" [draggable]="false"
+  [style]="{ width: '620px', maxWidth: '95vw' }">
+  @if (allServicesResource.isLoading()) {
+    <div class="flex justify-content-center p-4"><p-progressSpinner strokeWidth="4"></p-progressSpinner></div>
+  } @else if (servicesAvailableToAdd().length === 0) {
+    <p class="text-center text-color-secondary p-4">Toutes les prestations ont déjà été ajoutées.</p>
+  } @else {
+    <div class="dialog-service-grid p-2">
+      @for (service of servicesAvailableToAdd(); track service.id) {
+        <div class="dialog-service-card" (click)="addServiceToList(service)">
+          <h4>{{ service.name }}</h4>
+          <div class="flex gap-3 text-sm text-color-secondary mt-1">
+            <span><i class="pi pi-clock mr-1"></i>{{ service.durationMinutes }} min</span>
+            <span><i class="pi pi-euro mr-1"></i>{{ service.price | number:'1.2-2' }} €</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</p-dialog>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     CONTENEUR PRINCIPAL
+════════════════════════════════════════════════════════════════════════════ -->
+<div class="booking-container">
+
+  <!-- Chargement initial -->
+  @if (initialLoading()) {
+    <div class="flex justify-content-center align-items-center" style="min-height:400px">
+      <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+    </div>
+
+  <!-- Erreur initiale -->
+  } @else if (initialError()) {
+    <div class="text-center p-5">
+      <i class="pi pi-exclamation-triangle text-orange-500 mb-3" style="font-size:3rem;display:block"></i>
+      <p class="text-color-secondary mb-4">Prestation introuvable.</p>
+      <p-button label="Voir les prestations" icon="pi pi-arrow-left" routerLink="/prestations" severity="secondary" [outlined]="true"></p-button>
+    </div>
+
+  <!-- ── Succès ── -->
+  } @else if (bookingSuccess()) {
+    <p-card styleClass="max-w-2xl mx-auto mt-4">
+      <div class="success-container">
+        <i class="pi pi-check-circle success-icon"></i>
+        <h2 class="text-2xl font-bold mb-2">
+          {{ confirmedBookings().length > 1 ? 'Réservations confirmées !' : 'Réservation confirmée !' }}
+        </h2>
+        <p class="text-color-secondary mb-4">
+          Votre paiement a bien été encaissé et votre créneau est confirmé. Un email de confirmation vous a été envoyé.
+        </p>
+
+        @for (booking of confirmedBookings(); track booking.token) {
+          <div class="token-block">
+            <div class="token-service">{{ booking.serviceName }}</div>
+            <div class="token-meta">
+              <i class="pi pi-calendar mr-1"></i>{{ booking.date }}
+              &nbsp;•&nbsp;
+              <i class="pi pi-clock mr-1"></i>{{ booking.time }}
+              &nbsp;•&nbsp;
+              <i class="pi pi-user mr-1"></i>{{ booking.employeeName }}
+            </div>
+            <div class="token-code">{{ booking.token }}</div>
+            <div>
+              <span class="payment-badge">
+                <i class="pi pi-check mr-1"></i>
+                {{ amountToPay() | number:'1.2-2' }} € encaissés
+              </span>
+            </div>
+          </div>
+        }
+
+        <p class="text-color-secondary mt-3" style="font-size:0.82rem">
+          <i class="pi pi-info-circle mr-1"></i>
+          Annulation gratuite jusqu'à 48 h avant votre rendez-vous.
+        </p>
+
+        <div class="step-navigation mt-4">
+          <p-button label="Retour à l'accueil"   icon="pi pi-home"          severity="secondary" (onClick)="goToHome()"></p-button>
+          <p-button label="Réserver un autre RDV" icon="pi pi-calendar-plus" (onClick)="bookAnother()"></p-button>
+        </div>
+      </div>
+    </p-card>
+
+  <!-- ── Formulaire ── -->
+  } @else {
+
+    <div class="text-center mb-4">
+      <h1 class="text-3xl font-bold m-0 mb-1">Réserver un rendez-vous</h1>
+      <p class="text-color-secondary m-0">
+        {{ bookingItems().length }} prestation{{ bookingItems().length > 1 ? 's' : '' }} sélectionnée{{ bookingItems().length > 1 ? 's' : '' }}
+      </p>
+    </div>
+
+    <!-- Indicateur d'étapes -->
+    <div class="step-indicator mb-5">
+      @for (step of [1,2,3,4]; track step) {
+        <div class="step-item"
+          [class.active]="currentStep() === step"
+          [class.done]="currentStep() > step">
+          <div class="step-circle">
+            @if (currentStep() > step) { <i class="pi pi-check"></i> } @else { {{ step }} }
+          </div>
+          <span class="step-label">{{ ['Prestations','Créneaux','Informations','Paiement'][step-1] }}</span>
+        </div>
+        @if (step < 4) { <div class="step-line"></div> }
+      }
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ÉTAPE 1 — Prestations
+    ═══════════════════════════════════════════════════════════════════════ -->
+    @if (currentStep() === 1) {
+    <p-card>
+      <h3 class="mt-0 mb-4 text-xl font-semibold">Vos prestations</h3>
+
+      @for (item of bookingItems(); track item.service.id; let i = $index) {
+        <div class="service-item-card">
+          <div>
+            <div class="service-item-name">{{ item.service.name }}</div>
+            <div class="service-item-meta">
+              <span><i class="pi pi-clock"></i>{{ item.service.durationMinutes }} min</span>
+              <span><i class="pi pi-euro"></i>{{ item.service.price | number:'1.2-2' }} €</span>
+            </div>
+          </div>
+          @if (bookingItems().length > 1) {
+            <p-button icon="pi pi-times" severity="danger" [text]="true" [rounded]="true"
+              (onClick)="removeServiceItem(i)" pTooltip="Retirer" />
+          }
+        </div>
+      }
+
+      @if (bookingItems().length > 0) {
+        <div class="total-strip">
+          <span><i class="pi pi-clock mr-2"></i>{{ totalDuration() }} min</span>
+          <span><i class="pi pi-euro mr-2"></i>{{ totalPrice() | number:'1.2-2' }} €</span>
+        </div>
+      }
+
+      <div class="flex justify-content-center mb-2">
+        <p-button label="Ajouter une prestation" icon="pi pi-plus"
+          severity="secondary" [outlined]="true" (onClick)="showAddDialog.set(true)"></p-button>
+      </div>
+
+      <div class="step-navigation">
+        <p-button label="Retour" icon="pi pi-arrow-left" severity="secondary" (onClick)="goBack()"></p-button>
+        <p-button label="Suivant" icon="pi pi-arrow-right" iconPos="right"
+          [disabled]="bookingItems().length === 0" (onClick)="goToStep(2)"></p-button>
+      </div>
+    </p-card>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ÉTAPE 2 — Employé + Date + Créneau
+    ═══════════════════════════════════════════════════════════════════════ -->
+    @if (currentStep() === 2) {
+      @for (item of bookingItems(); track item.service.id; let i = $index) {
+        <p-card styleClass="mb-4">
+          <ng-template pTemplate="header">
+            <div class="flex align-items-center justify-content-between px-4 pt-4">
+              <div>
+                <h3 class="m-0 text-lg font-semibold">{{ item.service.name }}</h3>
+                <span class="text-sm text-color-secondary">
+                  <i class="pi pi-clock mr-1"></i>{{ item.service.durationMinutes }} min
+                  &nbsp;•&nbsp;<i class="pi pi-euro mr-1"></i>{{ item.service.price | number:'1.2-2' }} €
+                </span>
+              </div>
+              @if (item.selectedSlot) {
+                <i class="pi pi-check-circle text-green-500" style="font-size:1.5rem"></i>
+              }
+            </div>
+          </ng-template>
+
+          <div class="slot-form">
+            <!-- Date -->
+            <div class="field">
+              <label>Date du rendez-vous <span class="required">*</span></label>
+              <p-datepicker [ngModel]="item.selectedDate"
+                (ngModelChange)="onDateChange(i, $event ?? null)"
+                [minDate]="minDate" [showIcon]="true" dateFormat="dd/mm/yy" class="w-full">
+              </p-datepicker>
+            </div>
+
+            <!-- Employé -->
+            @if (item.selectedDate) {
+              <div class="field">
+                <label>Employé <span class="required">*</span></label>
+                @if (employeesResource.isLoading()) {
+                  <div class="slots-loading"><p-progressSpinner styleClass="w-2rem h-2rem"></p-progressSpinner><span>Chargement...</span></div>
+                } @else {
+                  <p-select [ngModel]="item.selectedEmployeeId"
+                    (ngModelChange)="onEmployeeChange(i, $event)"
+                    [options]="employeesResource.value() || []"
+                    optionLabel="fullName" optionValue="id"
+                    placeholder="Sélectionnez un employé" class="w-full">
+                    <ng-template let-emp pTemplate="item">
+                      <div class="employee-option">
+                        @if (emp.imageUrl) {
+                          <img [src]="apiBase + emp.imageUrl" [alt]="emp.fullName" class="emp-avatar" />
+                        } @else {
+                          <div class="emp-initials">{{ emp.firstName[0] }}{{ emp.lastName[0] }}</div>
+                        }
+                        <div>
+                          <div class="emp-info-name">{{ emp.fullName }}</div>
+                          <div class="emp-info-pos">{{ emp.position }}</div>
+                        </div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                }
+              </div>
+            }
+
+            <!-- Créneau -->
+            @if (item.selectedDate && item.selectedEmployeeId) {
+              <div class="field">
+                <label>Créneau horaire <span class="required">*</span></label>
+                @if (item.slotsLoading) {
+                  <div class="slots-loading"><p-progressSpinner styleClass="w-2rem h-2rem"></p-progressSpinner><span>Chargement des créneaux...</span></div>
+                } @else if (item.slotsError) {
+                  <div>
+                    <small class="text-red-500 block mb-2">Impossible de charger les créneaux.</small>
+                    <p-button label="Réessayer" icon="pi pi-refresh" size="small" severity="secondary" (onClick)="loadSlots(i)"></p-button>
+                  </div>
+                } @else {
+                  <p-select [ngModel]="item.selectedSlot" dataKey="startTime"
+                    (ngModelChange)="onSlotChange(i, $event)"
+                    [options]="getFilteredSlots(i)"
+                    placeholder="Sélectionnez un créneau"
+                    emptyMessage="Aucun créneau disponible" class="w-full">
+                    <ng-template let-slot pTemplate="item">
+                      {{ slot.startTime | slice:0:5 }} – {{ slot.endTime | slice:0:5 }}
+                    </ng-template>
+                    <ng-template let-slot pTemplate="selectedItem">
+                      @if (slot) { {{ slot.startTime | slice:0:5 }} – {{ slot.endTime | slice:0:5 }} }
+                    </ng-template>
+                  </p-select>
+                  @if (getFilteredSlots(i).length === 0 && !item.slotsLoading) {
+                    <small class="text-orange-500 block mt-1">
+                      <i class="pi pi-info-circle mr-1"></i>Essayez une autre date ou un autre employé.
+                    </small>
+                  }
+                }
+              </div>
+            }
+          </div>
+        </p-card>
+      }
+
+      <div class="step-navigation">
+        <p-button label="Retour" icon="pi pi-arrow-left" severity="secondary" (onClick)="goToStep(1)"></p-button>
+        <p-button label="Suivant" icon="pi pi-arrow-right" iconPos="right"
+          [disabled]="!step2Valid()" (onClick)="goToStep(3)"></p-button>
+      </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ÉTAPE 3 — Informations client
+    ═══════════════════════════════════════════════════════════════════════ -->
+    @if (currentStep() === 3) {
+    <p-card>
+      <!-- Récapitulatif -->
+      <h3 class="mt-0 mb-3 text-xl font-semibold">Récapitulatif</h3>
+      <table class="summary-table mb-4">
+        <thead>
+          <tr>
+            <th>Prestation</th>
+            <th>Date & heure</th>
+            <th>Employé</th>
+            <th class="text-right">Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of bookingItems(); track item.service.id) {
+            <tr>
+              <td>{{ item.service.name }}</td>
+              <td>{{ item.selectedDate | date:'dd/MM/yyyy' }} à {{ item.selectedSlot?.startTime | slice:0:5 }}</td>
+              <td>{{ getEmployeeName(item.selectedEmployeeId) }}</td>
+              <td class="text-right font-medium">{{ item.service.price | number:'1.2-2' }} €</td>
+            </tr>
+          }
+          <tr>
+            <td colspan="3" class="text-right font-bold" style="border-top:2px solid #e5e7eb;padding-top:.75rem">
+              Total ({{ totalDuration() }} min)
+            </td>
+            <td class="text-right font-bold" style="border-top:2px solid #e5e7eb;color:#7F5AF0;padding-top:.75rem">
+              {{ totalPrice() | number:'1.2-2' }} €
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p-divider></p-divider>
+
+      <!-- Formulaire client -->
+      <form [formGroup]="clientForm" class="booking-form mt-4">
+        <h3 class="mt-0 mb-3 text-xl font-semibold">Vos informations</h3>
+
+        <div class="form-row">
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="firstName" formControlName="firstName" class="w-full" />
+              <label for="firstName">Prénom <span class="required">*</span></label>
+            </p-iftalabel>
+            @if (clientForm.get('firstName')?.invalid && clientForm.get('firstName')?.touched) {
+              <small class="text-red-500">Obligatoire (min 2 car.)</small>
+            }
+          </div>
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="lastName" formControlName="lastName" class="w-full" />
+              <label for="lastName">Nom <span class="required">*</span></label>
+            </p-iftalabel>
+            @if (clientForm.get('lastName')?.invalid && clientForm.get('lastName')?.touched) {
+              <small class="text-red-500">Obligatoire (min 2 car.)</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="email" type="email" formControlName="email" class="w-full" />
+              <label for="email">Email <span class="required">*</span></label>
+            </p-iftalabel>
+            @if (clientForm.get('email')?.invalid && clientForm.get('email')?.touched) {
+              <small class="text-red-500">Email invalide</small>
+            }
+          </div>
+          <div class="field">
+            <p-iftalabel>
+              <input pInputText id="phone" type="tel" formControlName="phone" class="w-full" />
+              <label for="phone">Téléphone <span class="required">*</span></label>
+            </p-iftalabel>
+            @if (clientForm.get('phone')?.invalid && clientForm.get('phone')?.touched) {
+              <small class="text-red-500">10 chiffres requis</small>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <p-iftalabel>
+            <textarea pTextarea id="notes" formControlName="notes" [rows]="2" class="w-full"></textarea>
+            <label for="notes">Notes (optionnel)</label>
+          </p-iftalabel>
+        </div>
+      </form>
+
+      <div class="step-navigation">
+        <p-button label="Retour" icon="pi pi-arrow-left" severity="secondary" (onClick)="goToStep(2)"></p-button>
+        <p-button label="Suivant" icon="pi pi-arrow-right" iconPos="right"
+          [disabled]="clientForm.invalid" (onClick)="goToStep(4)"></p-button>
+      </div>
+    </p-card>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ÉTAPE 4 — Paiement
+    ═══════════════════════════════════════════════════════════════════════ -->
+    @if (currentStep() === 4) {
+    <p-card>
+      <h3 class="mt-0 mb-4 text-xl font-semibold">Paiement</h3>
+
+      <!-- Prix total et options de paiement -->
+      <div class="flex align-items-center justify-content-between mb-4">
+        <span class="text-color-secondary">Prix total des prestations</span>
+        <span class="font-bold text-lg">{{ totalPrice() | number:'1.2-2' }} €</span>
+      </div>
+
+      <!-- Choix acompte / paiement total -->
+      <div class="payment-options">
+
+        <div class="payment-option"
+          [class.selected]="selectedPaymentType() === PaymentType.Deposit"
+          (click)="selectedPaymentType.set(PaymentType.Deposit)">
+          <p-radioButton
+            name="paymentType" [value]="PaymentType.Deposit"
+            [ngModel]="selectedPaymentType()"
+            (ngModelChange)="selectedPaymentType.set($event)">
+          </p-radioButton>
+          <div class="payment-option-info">
+            <div class="payment-option-title">Acompte de 30 % <span style="font-size:0.75rem;color:var(--accent);margin-left:0.4rem">● Recommandé</span></div>
+            <div class="payment-option-desc">Sécurisez votre créneau maintenant et payez le reste sur place.</div>
+          </div>
+          <span class="payment-option-amount">{{ depositAmount() | number:'1.2-2' }} €</span>
+        </div>
+
+        <div class="payment-option"
+          [class.selected]="selectedPaymentType() === PaymentType.Full"
+          (click)="selectedPaymentType.set(PaymentType.Full)">
+          <p-radioButton
+            name="paymentType" [value]="PaymentType.Full"
+            [ngModel]="selectedPaymentType()"
+            (ngModelChange)="selectedPaymentType.set($event)">
+          </p-radioButton>
+          <div class="payment-option-info">
+            <div class="payment-option-title">Paiement intégral</div>
+            <div class="payment-option-desc">Réglez la totalité maintenant. Rien à payer sur place.</div>
+          </div>
+          <span class="payment-option-amount">{{ totalPrice() | number:'1.2-2' }} €</span>
+        </div>
+
+      </div>
+
+      <p-divider></p-divider>
+
+      <!-- Stripe Card Element -->
+      <h4 class="mt-0 mb-3 font-semibold">Carte bancaire</h4>
+      <p class="stripe-info">
+        <i class="pi pi-lock"></i>
+        Paiement sécurisé via Stripe — vos données ne transitent pas par nos serveurs.
+      </p>
+
+      @if (!stripeReady()) {
+        <div class="stripe-loading">
+          <i class="pi pi-spin pi-spinner"></i> Chargement du module de paiement...
+        </div>
+      }
+
+      <div id="stripe-card-element" [class.hidden]="!stripeReady()"></div>
+
+      @if (stripeError()) {
+        <small class="stripe-err">{{ stripeError() }}</small>
+      }
+
+      <!-- Récapitulatif du montant -->
+      <div class="flex align-items-center justify-content-between mt-4 p-3"
+        style="background:rgba(127,90,240,0.08);border-radius:10px;border:1px solid rgba(127,90,240,0.2)">
+        <span class="font-semibold">
+          {{ selectedPaymentType() === PaymentType.Deposit ? 'Acompte à régler' : 'Montant total à régler' }}
+        </span>
+        <span class="font-bold text-xl" style="color:#7F5AF0">{{ amountToPay() | number:'1.2-2' }} €</span>
+      </div>
+
+      @if (selectedPaymentType() === PaymentType.Deposit) {
+        <p class="text-color-secondary mt-2" style="font-size:0.8rem">
+          <i class="pi pi-info-circle mr-1"></i>
+          Il vous restera {{ (totalPrice() - depositAmount()) | number:'1.2-2' }} € à régler directement au salon.
+        </p>
+      }
+
+      <div class="step-navigation">
+        <p-button label="Retour" icon="pi pi-arrow-left" severity="secondary"
+          (onClick)="goToStep(3)" [disabled]="paying()"></p-button>
+        <p-button
+          [label]="paying() ? 'Traitement...' : 'Confirmer et payer ' + (amountToPay() | number:'1.2-2') + ' €'"
+          icon="pi pi-lock" iconPos="right"
+          [loading]="paying()"
+          [disabled]="paying() || !stripeReady() || !!stripeError()"
+          (onClick)="onPay()">
+        </p-button>
+      </div>
+
+      <p class="text-center text-color-secondary mt-3" style="font-size:0.78rem">
+        <i class="pi pi-calendar-times mr-1"></i>
+        Annulation gratuite jusqu'à 48 h avant votre rendez-vous.
+      </p>
+    </p-card>
+    }
+
+  }
+</div>

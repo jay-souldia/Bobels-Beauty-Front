@@ -1,0 +1,5 @@
+<div class="stats-grid">
+  @for (stat of stats(); track stat.title) {
+    <app-stats-card [title]="stat.title" [value]="stat.value" [icon]="stat.icon ?? ''" [trend]="stat.trend" />
+  }
+</div>

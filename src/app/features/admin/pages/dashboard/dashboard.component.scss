@@ -1,0 +1,144 @@
+@use '../../../../../styles/abstracts/variables' as *;
+@use '../../../../../styles/abstracts/mixins' as *;
+
+.dashboard-container {
+  padding: $spacing-xl;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: $text-primary;
+    margin-bottom: $spacing-xl;
+    letter-spacing: -0.02em;
+  }
+}
+
+// Appointments Card
+.appointments-card {
+  @include card;
+  margin-bottom: $spacing-xl;
+
+  mat-card-header {
+    padding: $spacing-lg $spacing-lg $spacing-md;
+
+    mat-card-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: $text-primary;
+      margin: 0;
+    }
+  }
+
+  mat-card-content { padding: 0; }
+}
+
+.no-data {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xl * 2;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 4rem;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: $spacing-md;
+    opacity: 0.4;
+  }
+
+  p { font-size: 1.1rem; margin: 0; }
+}
+
+.appointments-table {
+  width: 100%;
+
+  th {
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: $text-secondary;
+    background: rgba(255,255,255,0.04);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  td {
+    padding: $spacing-md $spacing-sm;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  tr:hover { background: rgba(127,90,240,0.06); }
+
+  .action-buttons {
+    display: flex;
+    gap: $spacing-xs;
+    align-items: center;
+
+    button {
+      mat-icon { font-size: 1.25rem; width: 1.25rem; height: 1.25rem; }
+    }
+  }
+}
+
+// Quick Links
+.quick-links-section {
+  h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+.quick-links {
+  @include responsive-grid(220px, $spacing-md);
+
+  .quick-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-lg $spacing-md;
+    font-size: 1rem;
+    font-weight: 600;
+    @include transition(transform 0.2s ease, box-shadow 0.2s ease);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: $glow-primary;
+    }
+
+    mat-icon { font-size: 1.5rem; width: 1.5rem; height: 1.5rem; }
+    span { font-size: 0.95rem; }
+  }
+}
+
+@include mobile {
+  .dashboard-container {
+    padding: $spacing-md;
+    h1 { font-size: 1.5rem; }
+  }
+
+  .appointments-table {
+    font-size: 0.85rem;
+    td, th { padding: $spacing-sm $spacing-xs; }
+  }
+
+  .quick-links {
+    grid-template-columns: 1fr;
+    gap: $spacing-sm;
+    .quick-link-btn { padding: $spacing-md $spacing-sm; }
+  }
+}
+
+@media (max-width: 480px) {
+  .appointments-table .action-buttons {
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+}

@@ -1,0 +1,31 @@
+.orders-page { max-width: 860px; margin: 0 auto; padding: 2rem; }
+.orders-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; h1 { margin: 0; } }
+.orders-loading { display: flex; justify-content: center; padding: 5rem; }
+
+.orders-empty, .error-state {
+  text-align: center; padding: 4rem 2rem;
+  i { font-size: 4rem; color: var(--border); display: block; margin-bottom: 1.25rem; }
+  h2 { margin: 0 0 0.5rem; }
+  p { color: var(--text-medium); margin-bottom: 1.25rem; }
+}
+
+.orders-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.order-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 1.25rem;
+}
+.order-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+.order-num  { font-weight: 700; color: var(--text-dark); font-family: monospace; font-size: 0.95rem; margin-right: 0.75rem; }
+.order-date { font-size: 0.82rem; color: var(--text-medium); }
+.order-badges { display: flex; align-items: center; gap: 0.4rem; }
+
+.order-items-preview { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.order-item-chip {
+  background: rgba(127,90,240,0.08); border: 1px solid rgba(127,90,240,0.2);
+  color: var(--text-medium); border-radius: 999px; font-size: 0.76rem; padding: 0.2rem 0.6rem;
+  &.more { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+}
+
+.order-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.order-total { font-weight: 800; font-size: 1.05rem; color: var(--primary); }

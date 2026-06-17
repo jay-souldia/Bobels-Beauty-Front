@@ -1,0 +1,138 @@
+@use '../../../../../styles/abstracts/variables' as *;
+@use '../../../../../styles/abstracts/mixins' as *;
+
+.page-container {
+  padding: $spacing-xl;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0;
+  }
+}
+
+.customer-info {
+  .customer-name {
+    font-weight: 500;
+    color: $text-primary;
+  }
+
+  .customer-email {
+    font-size: 0.85rem;
+    color: $text-secondary;
+    margin-top: $spacing-xs;
+  }
+}
+
+.order-number {
+  font-weight: 600;
+  color: $primary-color;
+}
+
+.total-amount {
+  font-weight: 700;
+  color: $primary-color;
+  font-size: 1.1rem;
+}
+
+.status-chip {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+// Order status chips
+.status-pending {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.status-processing {
+  background: #e3f2fd;
+  color: #2196f3;
+}
+
+.status-shipped {
+  background: #f3e5f5;
+  color: #9c27b0;
+}
+
+.status-delivered {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.status-cancelled {
+  background: #ffebee;
+  color: #f44336;
+}
+
+// Payment status chips
+.payment-paid {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.payment-pending {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.payment-failed {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.payment-refunded {
+  background: #e0e0e0;
+  color: #616161;
+}
+
+.no-results {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xl * 2;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 4rem;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+// Responsive
+@include mobile {
+  .page-container {
+    padding: $spacing-md;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-md;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+}
