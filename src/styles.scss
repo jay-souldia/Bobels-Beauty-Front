@@ -5,12 +5,12 @@
 
 /* ── Palette de couleurs ── */
 :root {
-  /* Accent principal violet */
-  --primary:        #7F5AF0;
-  --primary-dark:   #6944D6;
-  --primary-darker: #5533BB;
-  --primary-light:  rgba(127, 90, 240, 0.2);
-  --primary-pale:   rgba(127, 90, 240, 0.08);
+  /* Accent principal vert */
+  --primary:        #22C55E;
+  --primary-dark:   #16A34A;
+  --primary-darker: #15803D;
+  --primary-light:  rgba(34, 197, 94, 0.2);
+  --primary-pale:   rgba(34, 197, 94, 0.08);
 
   /* Accent vert émeraude */
   --accent:         #2CB67D;
@@ -19,8 +19,8 @@
   --accent-pale:    rgba(44, 182, 125, 0.08);
 
   /* Gradient signature */
-  --gradient:       linear-gradient(135deg, #7F5AF0 0%, #2CB67D 100%);
-  --gradient-glow:  linear-gradient(135deg, rgba(127,90,240,0.15) 0%, rgba(44,182,125,0.15) 100%);
+  --gradient:       linear-gradient(135deg, #22C55E 0%, #2CB67D 100%);
+  --gradient-glow:  linear-gradient(135deg, rgba(34, 197, 94,0.15) 0%, rgba(44,182,125,0.15) 100%);
 
   /* Or (compatibilité) */
   --gold:           #F4C430;
@@ -92,10 +92,10 @@
   --shadow-xl:  0 16px 56px rgba(0, 0, 0, 0.65);
 
   /* Glow effects */
-  --glow-primary:  0 0 24px rgba(127, 90, 240, 0.35);
+  --glow-primary:  0 0 24px rgba(34, 197, 94, 0.35);
   --glow-accent:   0 0 24px rgba(44, 182, 125, 0.35);
-  --glow-strong:   0 0 48px rgba(127, 90, 240, 0.55);
-  --glow-soft:     0 0 16px rgba(127, 90, 240, 0.20);
+  --glow-strong:   0 0 48px rgba(34, 197, 94, 0.55);
+  --glow-soft:     0 0 16px rgba(34, 197, 94, 0.20);
 
   /* Transitions */
   --transition-fast:   150ms ease;
@@ -363,7 +363,7 @@ a { text-decoration: none; color: inherit; }
     left: -200px;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(127,90,240,0.12) 0%, transparent 65%);
+    background: radial-gradient(circle, rgba(34, 197, 94,0.12) 0%, transparent 65%);
     pointer-events: none;
   }
 
@@ -417,14 +417,14 @@ a { text-decoration: none; color: inherit; }
 
   &.status-pending    { background: rgba(255,184,0,0.15); color: #FFB800; border: 1px solid rgba(255,184,0,0.3); }
   &.status-confirmed  { background: rgba(44,182,125,0.15); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
-  &.status-completed  { background: rgba(127,90,240,0.15); color: #7F5AF0; border: 1px solid rgba(127,90,240,0.3); }
+  &.status-completed  { background: rgba(34, 197, 94,0.15); color: #22C55E; border: 1px solid rgba(34, 197, 94,0.3); }
   &.status-cancelled  { background: rgba(255,77,77,0.15); color: #FF4D4D; border: 1px solid rgba(255,77,77,0.3); }
-  &.status-processing { background: rgba(127,90,240,0.15); color: #7F5AF0; border: 1px solid rgba(127,90,240,0.3); }
+  &.status-processing { background: rgba(34, 197, 94,0.15); color: #22C55E; border: 1px solid rgba(34, 197, 94,0.3); }
   &.status-shipped    { background: rgba(44,182,125,0.12); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
   &.status-delivered  { background: rgba(44,182,125,0.15); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
   &.status-approved   { background: rgba(44,182,125,0.15); color: #2CB67D; border: 1px solid rgba(44,182,125,0.3); }
   &.status-rejected   { background: rgba(255,77,77,0.15); color: #FF4D4D; border: 1px solid rgba(255,77,77,0.3); }
-  &.status-new        { background: rgba(127,90,240,0.15); color: #7F5AF0; border: 1px solid rgba(127,90,240,0.3); }
+  &.status-new        { background: rgba(34, 197, 94,0.15); color: #22C55E; border: 1px solid rgba(34, 197, 94,0.3); }
 }
 
 /* ── Admin layout ── */
@@ -525,6 +525,7 @@ a { text-decoration: none; color: inherit; }
 .gap-1 { gap: 0.5rem; }
 .gap-2 { gap: 1rem; }
 .w-full { width: 100%; }
+.text-red-500 { color: #F87171; }
 
 /* ═══════════════════════════════════════════════════════════════
    PrimeNG — Overrides dark complets
@@ -599,7 +600,7 @@ a { text-decoration: none; color: inherit; }
   color: var(--text-dark) !important;
   border-radius: var(--radius-md) !important;
   &::placeholder { color: #6B7280 !important; }
-  &:hover { border-color: rgba(127,90,240,0.5) !important; }
+  &:hover { border-color: rgba(34, 197, 94,0.5) !important; }
   &:focus {
     border-color: var(--primary) !important;
     box-shadow: var(--glow-soft) !important;
@@ -614,7 +615,7 @@ a { text-decoration: none; color: inherit; }
   border-color: rgba(255,255,255,0.10) !important;
   color: var(--text-dark) !important;
   border-radius: var(--radius-md) !important;
-  &:hover { border-color: rgba(127,90,240,0.5) !important; }
+  &:hover { border-color: rgba(34, 197, 94,0.5) !important; }
   &.p-focus, &:focus-within {
     border-color: var(--primary) !important;
     box-shadow: var(--glow-soft) !important;
@@ -640,10 +641,10 @@ a { text-decoration: none; color: inherit; }
     background: transparent !important;
     border-radius: var(--radius-sm) !important;
     &:hover, &.p-focus, &.p-select-option-selected:hover {
-      background: rgba(127,90,240,0.15) !important;
+      background: rgba(34, 197, 94,0.15) !important;
     }
     &.p-selected, &.p-highlight {
-      background: rgba(127,90,240,0.25) !important;
+      background: rgba(34, 197, 94,0.25) !important;
       color: #fff !important;
       font-weight: 600 !important;
     }
@@ -709,7 +710,7 @@ a { text-decoration: none; color: inherit; }
     color: var(--text-dark) !important;
     .p-datepicker-prev, .p-datepicker-next {
       color: #A0A0A0 !important;
-      &:hover { background: rgba(127,90,240,0.15) !important; color: var(--primary) !important; }
+      &:hover { background: rgba(34, 197, 94,0.15) !important; color: var(--primary) !important; }
     }
     .p-datepicker-title button { color: var(--text-dark) !important; font-weight: 600 !important; }
   }
@@ -717,7 +718,7 @@ a { text-decoration: none; color: inherit; }
   .p-datepicker-day-cell span, .p-date-picker-day {
     color: var(--text-dark) !important;
     border-radius: var(--radius-sm) !important;
-    &:hover { background: rgba(127,90,240,0.15) !important; }
+    &:hover { background: rgba(34, 197, 94,0.15) !important; }
     &.p-datepicker-day-selected,
     &.p-highlight { background: var(--primary) !important; color: #fff !important; }
     &.p-datepicker-today span { border: 1.5px solid var(--primary) !important; }
@@ -749,7 +750,7 @@ a { text-decoration: none; color: inherit; }
     color: var(--text-medium) !important;
     font-weight: 600 !important;
     letter-spacing: 0.03em !important;
-    &.p-sortable-column:hover { background: rgba(127,90,240,0.08) !important; color: var(--primary) !important; }
+    &.p-sortable-column:hover { background: rgba(34, 197, 94,0.08) !important; color: var(--primary) !important; }
     &.p-sorted { color: var(--primary) !important; }
   }
   .p-datatable-tbody > tr {
@@ -770,10 +771,10 @@ a { text-decoration: none; color: inherit; }
     border-color: var(--border) !important;
     color: var(--text-medium) !important;
     .p-paginator-page.p-highlight { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
-    .p-paginator-page:not(.p-highlight):hover { background: rgba(127,90,240,0.12) !important; color: var(--primary) !important; }
+    .p-paginator-page:not(.p-highlight):hover { background: rgba(34, 197, 94,0.12) !important; color: var(--primary) !important; }
     .p-paginator-first, .p-paginator-prev, .p-paginator-next, .p-paginator-last {
       color: var(--text-medium) !important;
-      &:hover { background: rgba(127,90,240,0.12) !important; color: var(--primary) !important; }
+      &:hover { background: rgba(34, 197, 94,0.12) !important; color: var(--primary) !important; }
     }
   }
   .p-checkbox .p-checkbox-box {

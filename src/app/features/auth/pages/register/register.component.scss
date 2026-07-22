@@ -3,15 +3,107 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background: #0B0F1A;
 }
-.register-card { width: 100%; max-width: 520px; }
-.register-header { text-align: center; margin-bottom: 2rem; }
-.register-header h1 { font-size: 1.8rem; font-weight: 700; color: #333; margin: 0 0 8px; }
-.register-header p { color: #666; margin: 0; }
-.form-row { margin-bottom: 1.5rem; }
-.name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
-.nav-link { color: #667eea; text-decoration: none; font-weight: 600; }
-.nav-link:hover { text-decoration: underline; }
-@media (max-width: 600px) { .name-row { grid-template-columns: 1fr; } }
+
+/* Halos lumineux (aurora) en arrière-plan */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 22% 22%, rgba(127, 90, 240, 0.28), transparent 42%),
+    radial-gradient(circle at 78% 78%, rgba(44, 182, 141, 0.24), transparent 42%);
+  filter: blur(24px);
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(0, -3%, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host::before { animation: none; }
+}
+
+.register-card {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Carte en verre dépoli (glassmorphism) */
+:host ::ng-deep .p-card {
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+:host ::ng-deep .p-card .p-card-body {
+  padding: 2.5rem;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.register-header h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #C9B8FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.register-header p {
+  color: #9BA1B0;
+  margin: 0;
+}
+
+.form-row {
+  margin-bottom: 1.5rem;
+}
+
+/* Champs plus hauts : icônes et placeholders bien intégrés */
+:host ::ng-deep {
+  .p-inputtext {
+    height: 3.25rem;
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+  .p-password { width: 100%; }
+  .p-password .p-inputtext { padding-right: 2.75rem; } /* place pour l'œil */
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.nav-link {
+  color: #34D399;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .name-row { grid-template-columns: 1fr; }
+}

@@ -11,22 +11,22 @@
 
 .header h1 {
   font-size: 2.5rem;
-  color: #333;
+  color: #FFFFFF;
   margin-bottom: 0.5rem;
 }
 
 .header p {
   font-size: 1.1rem;
-  color: #666;
+  color: #A0A0A0;
 }
 
 .coming-soon-note {
   text-align: center;
   padding: 1rem;
-  background: #fff3e0;
+  background:rgba(255,152,0,0.12);
   border-radius: 8px;
   margin-bottom: 2rem;
-  color: #e65100;
+  color: #ffb74d;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,7 +52,7 @@
 
 .error {
   color: #f44336;
-  background: #ffebee;
+  background:rgba(244,67,54,0.12);
   border-radius: 8px;
   min-height: auto;
   padding: 2rem;
@@ -60,155 +60,178 @@
 }
 
 .empty-state {
-  color: #666;
+  color: #A0A0A0;
 }
 
 .empty-state i {
   font-size: 4rem;
-  color: #ccc;
+  color: rgba(255,255,255,0.25);
   margin-bottom: 1rem;
 }
 
+/* ── Grille : cards plus compactes ───────────────────────── */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
 }
 
-:host ::ng-deep .p-card {
-  height: 100%;
+/* ── Card (cliquable → page détail) ──────────────────────── */
+.product-card {
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s, box-shadow 0.2s;
-  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(34, 197, 94, 0.45);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
 }
 
-:host ::ng-deep .p-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+.product-card-media {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  overflow: hidden;
 }
 
 .card-image {
   width: 100%;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: 8px 8px 0 0;
-}
-
-.product-image-wrapper {
-  position: relative;
-}
-
-.product-image-wrapper .badge-container {
-  position: absolute;
-  top: 10px;
-  right: 10px;
 }
 
 .product-image {
   width: 100%;
-  height: 200px;
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  height: 100%;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(44, 182, 125, 0.2));
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  border-radius: 8px 8px 0 0;
-}
 
-.product-image i {
-  font-size: 5rem;
-  color: white;
-  opacity: 0.8;
+  i {
+    font-size: 2.6rem;
+    color: #22C55E;
+    opacity: 0.85;
+  }
 }
 
 .badge-container {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
 }
 
-:host ::ng-deep .p-card-body {
-  flex-grow: 1;
+.product-card-body {
   display: flex;
   flex-direction: column;
+  padding: 0.9rem 1rem 1rem;
+  gap: 0.6rem;
 }
 
-:host ::ng-deep .p-card-content {
-  flex-grow: 1;
-}
-
-.product-description {
-  color: #555;
-  line-height: 1.5;
-  margin-bottom: 1rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+/* Titre : bien dimensionné, sur une seule ligne */
+.product-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.product-info {
+.product-meta {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.price-row {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .price {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #f5576c;
-}
-
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  color: #666;
-}
-
-.rating i {
-  color: #ffc107;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2CB67D;
+  white-space: nowrap;
 }
 
 .stock-info {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #666;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
+  color: #A0A0A0;
 }
 
-.stock-low {
-  color: #ff9800;
+.stock-low { color: #ff9800; }
+.stock-ok  { color: #2CB67D; }
+.stock-out { color: #f44336; }
+
+/* ── Détail dépliable (bouton « voir ») ──────────────────── */
+.product-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
 }
 
-.stock-ok {
-  color: #4caf50;
+.product-detail-inner {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
 }
 
-.stock-out {
-  color: #f44336;
+.product-description {
+  margin: 0;
+  color: #C4CEDD;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: #A0A0A0;
+
+  i { color: #22C55E; }
+}
+
+.rating {
+  color: #fff;
+
+  i { color: #ffc107; }
+  .rating-count { color: #A0A0A0; }
 }
 
 .card-actions {
   display: flex;
   gap: 0.5rem;
   width: 100%;
-  > p-button { flex: 1; }
+  margin-top: 0.25rem;
+
+  ::ng-deep .add-btn { width: 100%; }
+  > p-button:last-child { flex: 1; }
 }
 
 @media (max-width: 768px) {
   .products-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
   }
 
   .header h1 {

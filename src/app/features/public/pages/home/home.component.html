@@ -1,4 +1,45 @@
 <!-- ═══════════════════════════════════════════════════════
+     SECTION 0 — CAROUSEL DE NOS CRÉATIONS
+     ═══════════════════════════════════════════════════════ -->
+<section class="showcase-section">
+  <div class="container">
+
+    <div class="section-header">
+      <span class="section-eyebrow">Galerie</span>
+      <h2>Nos Créations</h2>
+      <p>Un aperçu de nos réalisations pour vous inspirer</p>
+    </div>
+
+    <p-carousel
+      [value]="showcases"
+      [numVisible]="3"
+      [numScroll]="1"
+      [circular]="true"
+      [autoplayInterval]="3500"
+      [responsiveOptions]="carouselResponsiveOptions"
+      [showIndicators]="true"
+      [showNavigators]="true"
+      class="showcase-carousel">
+      <ng-template let-item #item>
+        <a [routerLink]="item.routerLink" [queryParams]="item.queryParams" class="showcase-card">
+          <div class="showcase-card-media">
+            <img [src]="item.image" [alt]="item.title" loading="lazy">
+            <span class="showcase-card-badge">{{ item.category }}</span>
+          </div>
+          <div class="showcase-card-body">
+            <h3>{{ item.title }}</h3>
+            <span class="showcase-card-link">
+              Découvrir <i class="pi pi-arrow-right"></i>
+            </span>
+          </div>
+        </a>
+      </ng-template>
+    </p-carousel>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
      SECTION 1 — HERO
      ═══════════════════════════════════════════════════════ -->
 <section class="hero">

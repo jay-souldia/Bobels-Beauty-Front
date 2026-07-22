@@ -4,11 +4,10 @@ import { RouterLink, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 
-import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { SelectModule } from 'primeng/select';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { TagModule } from 'primeng/tag';
+import { DialogModule } from 'primeng/dialog';
 
 import { ServiceService } from '../../../../core/services/service.service';
 import { ServiceCategoryService } from '../../../../core/services/service-category.service';
@@ -21,11 +20,10 @@ import { ImageUrlPipe } from '../../../../shared/pipes/image-url.pipe';
     CommonModule,
     RouterLink,
     FormsModule,
-    CardModule,
     ButtonModule,
     SelectModule,
     ProgressSpinnerModule,
-    TagModule,
+    DialogModule,
     ImageUrlPipe
   ],
   templateUrl: './services.component.html',
@@ -102,8 +100,53 @@ export class ServicesComponent {
     this.selectedCategoryId.set(null);
   }
 
-  getCategoryName(categoryId: string): string {
-    const category = this.activeCategories().find(c => c.id === categoryId);
-    return category ? category.name : '';
+  // ── Cards dépliables (bouton « Voir + ») ──────────────────
+  expandedServices = signal<Set<string>>(new Set());
+
+  isExpanded(serviceId: string): boolean {
+    return this.expandedServices().has(serviceId);
+  }
+
+  toggleExpand(serviceId: string): void {
+    this.expandedServices.update(set => {
+      const next = new Set(set);
+      next.has(serviceId) ? next.delete(serviceId) : next.add(serviceId);
+      return next;
+    });
+  }
+
+  // ── Dialog : détail d'une prestation (icône œil) ──────────
+  dialogVisible    = signal(false);
+  selectedService  = signal<Service | null>(null);
+  selectedImages   = signal<string[]>([]);
+  activeImageIndex = signal(0);
+
+  /** Image actuellement affichée en grand dans la Dialog. */
+  activeImage = computed(() => this.selectedImages()[this.activeImageIndex()] ?? null);
+
+  openDetail(service: Service): void {
+    const images: string[] = [];
+    if (service.imageUrl) images.push(service.imageUrl);
+    for (const img of service.images ?? []) {
+      if (img.imageUrl) images.push(img.imageUrl);
+    }
+    this.selectedService.set(service);
+    this.selectedImages.set(images);
+    this.activeImageIndex.set(0);
+    this.dialogVisible.set(true);
+  }
+
+  selectImage(index: number): void {
+    this.activeImageIndex.set(index);
+  }
+
+  nextImage(): void {
+    const total = this.selectedImages().length;
+    if (total > 1) this.activeImageIndex.update(i => (i + 1) % total);
+  }
+
+  prevImage(): void {
+    const total = this.selectedImages().length;
+    if (total > 1) this.activeImageIndex.update(i => (i - 1 + total) % total);
   }
 }

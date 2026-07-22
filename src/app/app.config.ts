@@ -22,19 +22,19 @@ export const appConfig: ApplicationConfig = {
       theme: {
         preset: definePreset(Aura, {
           semantic: {
-            // ── Couleur primaire : violet signature ──────────────────
+            // ── Couleur primaire : vert signature ──────────────────
             primary: {
-              50:  '#f5f3ff',
-              100: '#ede9fe',
-              200: '#ddd6fe',
-              300: '#c4b5fd',
-              400: '#a78bfa',
-              500: '#7F5AF0',
-              600: '#6944D6',
-              700: '#5533BB',
-              800: '#4422A0',
-              900: '#341185',
-              950: '#240A6A',
+              50:  '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22C55E',
+              600: '#16A34A',
+              700: '#15803D',
+              800: '#166534',
+              900: '#14532D',
+              950: '#052E16',
             },
             colorScheme: {
               dark: {
@@ -55,10 +55,10 @@ export const appConfig: ApplicationConfig = {
                 },
                 // ── Primaire en dark ──────────────────────────────────
                 primary: {
-                  color:         '#7F5AF0',
+                  color:         '#22C55E',
                   contrastColor: '#ffffff',
-                  hoverColor:    '#6944D6',
-                  activeColor:   '#5533BB',
+                  hoverColor:    '#16A34A',
+                  activeColor:   '#15803D',
                 },
                 // ── Champs de formulaire ──────────────────────────────
                 formField: {
@@ -68,14 +68,14 @@ export const appConfig: ApplicationConfig = {
                   filledHoverBackground:  '#1a2035',
                   filledFocusBackground:  '#131929',
                   borderColor:            'rgba(255,255,255,0.10)',
-                  hoverBorderColor:       '#7F5AF0',
-                  focusBorderColor:       '#7F5AF0',
+                  hoverBorderColor:       '#22C55E',
+                  focusBorderColor:       '#22C55E',
                   color:                  '#ffffff',
                   disabledColor:          '#6B7280',
                   placeholderColor:       '#6B7280',
                   floatLabelColor:        '#A0A0A0',
-                  floatLabelFocusColor:   '#7F5AF0',
-                  floatLabelActiveColor:  '#7F5AF0',
+                  floatLabelFocusColor:   '#22C55E',
+                  floatLabelActiveColor:  '#22C55E',
                   iconColor:              '#A0A0A0',
                   shadow:                 'none',
                 },
@@ -108,9 +108,9 @@ export const appConfig: ApplicationConfig = {
                 // ── Options de listes (select, multiselect) ───────────
                 list: {
                   option: {
-                    focusBackground:        'rgba(127,90,240,0.15)',
-                    selectedBackground:     'rgba(127,90,240,0.25)',
-                    selectedFocusBackground:'rgba(127,90,240,0.35)',
+                    focusBackground:        'rgba(34, 197, 94,0.15)',
+                    selectedBackground:     'rgba(34, 197, 94,0.25)',
+                    selectedFocusBackground:'rgba(34, 197, 94,0.35)',
                     color:                  '#ffffff',
                     focusColor:             '#ffffff',
                     selectedColor:          '#ffffff',
@@ -125,15 +125,15 @@ export const appConfig: ApplicationConfig = {
                 // ── Navigation (sidebar, menu) ────────────────────────
                 navigation: {
                   item: {
-                    focusBackground:  'rgba(127,90,240,0.15)',
-                    activeBackground: 'rgba(127,90,240,0.20)',
+                    focusBackground:  'rgba(34, 197, 94,0.15)',
+                    activeBackground: 'rgba(34, 197, 94,0.20)',
                     color:            '#A0A0A0',
                     focusColor:       '#ffffff',
-                    activeColor:      '#7F5AF0',
+                    activeColor:      '#22C55E',
                     icon: {
                       color:       '#6B7280',
                       focusColor:  '#ffffff',
-                      activeColor: '#7F5AF0',
+                      activeColor: '#22C55E',
                     },
                   },
                   submenuLabel: { background: 'transparent', color: '#6B7280' },

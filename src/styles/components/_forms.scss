@@ -40,7 +40,7 @@
     &:focus {
       outline: none;
       border-color: $primary-color;
-      box-shadow: 0 0 0 3px rgba(127,90,240,0.15);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94,0.15);
       background: rgba(255,255,255,0.08);
     }
 
@@ -85,8 +85,8 @@
   }
 
   &.alert-info {
-    background: rgba(127,90,240,0.12);
-    color: #7F5AF0;
-    border-left: 3px solid #7F5AF0;
+    background: rgba(34, 197, 94,0.12);
+    color: #22C55E;
+    border-left: 3px solid #22C55E;
   }
 }

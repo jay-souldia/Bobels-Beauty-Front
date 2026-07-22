@@ -1,3 +1,10 @@
+export interface ServiceImage {
+  id: string;
+  imageUrl: string;
+  isMain: boolean;
+  displayOrder: number;
+}
+
 export interface Service {
   id: string;
   serviceCategoryId: string;
@@ -5,6 +12,7 @@ export interface Service {
   name: string;
   description?: string;
   imageUrl?: string;
+  images?: ServiceImage[];
   price: number;
   durationMinutes: number;
   displayOrder: number;
@@ -18,6 +26,7 @@ export interface CreateServiceDto {
   name: string;
   description?: string;
   imageUrl?: string;
+  galleryImageUrls?: string[];
   price: number;
   durationMinutes: number;
   displayOrder: number;
@@ -28,8 +37,10 @@ export interface UpdateServiceDto {
   description?: string;
   serviceCategoryId?: string;
   imageUrl?: string;
+  galleryImageUrls?: string[];
   price?: number;
   durationMinutes?: number;
+  displayOrder?: number;
   isActive?: boolean;
 }
 

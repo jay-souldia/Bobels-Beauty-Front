@@ -17,7 +17,7 @@
 .product-image { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .product-image-placeholder {
   width: 100%; aspect-ratio: 1;
-  background: linear-gradient(135deg, #7F5AF0 0%, #2CB67D 100%);
+  background: linear-gradient(135deg, #22C55E 0%, #2CB67D 100%);
   display: flex; align-items: center; justify-content: center;
   i { font-size: 6rem; color: rgba(255,255,255,0.5); }
 }
@@ -47,3 +47,81 @@
   &:disabled { opacity: 0.4; cursor: not-allowed; }
 }
 .qty-value { min-width: 3rem; text-align: center; font-weight: 700; color: var(--text-dark); }
+
+/* ── Onglets d'informations produit ───────────────────────── */
+.product-tabs {
+  margin-top: 3rem;
+
+  ::ng-deep {
+    /* Conteneur global */
+    .p-tabs {
+      background: transparent;
+      border: none;
+    }
+
+    /* Barre d'onglets : espacée, sans bordure pleine largeur */
+    .p-tablist {
+      border: none;
+      background: transparent;
+    }
+
+    .p-tablist-tab-list {
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    /* Onglet : forme « pilule » moderne */
+    .p-tab {
+      position: relative;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 0.7rem 1.3rem;
+      margin: 0;
+      font-weight: 600;
+      color: var(--text-medium);
+      background: var(--surface-2);
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+      i { font-size: 0.9rem; }
+
+      &:hover {
+        color: var(--primary);
+        background: var(--primary-pale);
+        transform: translateY(-2px);
+      }
+
+      /* Onglet actif : dégradé de la marque */
+      &.p-tab-active {
+        color: #fff;
+        background: linear-gradient(135deg, #7F5AF0 0%, #2CB67D 100%);
+        border-color: transparent;
+        box-shadow: 0 6px 18px rgba(127, 90, 240, 0.35);
+      }
+    }
+
+    /* Masque l'indicateur/soulignement par défaut (on utilise la pilule) */
+    .p-tablist-active-bar {
+      display: none;
+    }
+
+    /* Panneau de contenu */
+    .p-tabpanels {
+      background: transparent;
+      padding: 1.6rem 0.25rem 0;
+    }
+  }
+
+  .tab-content {
+    margin: 0;
+    color: var(--text-medium);
+    line-height: 1.8;
+    white-space: pre-line;
+    animation: tab-fade 0.3s ease;
+  }
+}
+
+@keyframes tab-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

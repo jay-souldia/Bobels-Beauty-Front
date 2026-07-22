@@ -11,13 +11,13 @@
 
 .header h1 {
   font-size: 2.5rem;
-  color: #333;
+  color: #FFFFFF;
   margin-bottom: 0.5rem;
 }
 
 .header p {
   font-size: 1.1rem;
-  color: #666;
+  color: #A0A0A0;
 }
 
 .filters {
@@ -39,7 +39,7 @@
 
 .error {
   color: #f44336;
-  background: #ffebee;
+  background:rgba(244,67,54,0.12);
   border-radius: 8px;
   min-height: auto;
   padding: 2rem;
@@ -47,107 +47,479 @@
 }
 
 .empty-state {
-  color: #666;
+  color: #A0A0A0;
 }
 
 .empty-state i {
   font-size: 4rem;
-  color: #ccc;
+  color: rgba(255,255,255,0.25);
   margin-bottom: 1rem;
+}
+
+/* ── Grille : cards plus compactes ───────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* ── Élément (card image + légende) ───────────────────────── */
+.service-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Card : entièrement occupée par l'image ───────────────── */
+.service-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, border-width 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .card-image {
   width: 100%;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
 
 .card-image-placeholder {
   width: 100%;
-  height: 200px;
-  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  height: 100%;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(44, 182, 125, 0.2));
   display: flex;
   align-items: center;
   justify-content: center;
+
+  i {
+    font-size: 2.8rem;
+    color: #22C55E;
+  }
 }
 
-.card-image-placeholder i {
-  font-size: 3rem;
-  color: #9c27b0;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-:host ::ng-deep .p-card {
-  height: 100%;
+/* ── Overlay boutons : visible uniquement au survol ───────── */
+.card-overlay {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s, box-shadow 0.2s;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(11, 15, 26, 0.85) 0%, rgba(11, 15, 26, 0.35) 45%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+
+  > * { width: 100%; }
 }
 
-:host ::ng-deep .p-card:hover {
+.service-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* ── Icône œil : détail rapide, visible au survol ─────────── */
+.eye-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(11, 15, 26, 0.55);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
   transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+
+  i { font-size: 1rem; }
+
+  &:hover {
+    background: #7F5AF0;
+    border-color: #7F5AF0;
+    transform: translateY(-4px) scale(1.08);
+  }
 }
 
-:host ::ng-deep .p-card-body {
-  flex-grow: 1;
+.service-card:hover .eye-btn {
+  opacity: 1;
+  transform: translateY(0);
+
+  &:hover {
+    transform: translateY(0) scale(1.08);
+  }
+}
+
+/* Appareils tactiles : pas de survol → boutons toujours visibles */
+@media (hover: none) {
+  .card-overlay {
+    opacity: 1;
+  }
+
+  .eye-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Dialog : détail d'une prestation ─────────────────────── */
+.dialog-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  min-height: 340px;
+}
+
+/* Galerie personnalisée (photos) à gauche */
+.dialog-gallery {
+  position: relative;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  background: #0B0F1A;
 }
 
-:host ::ng-deep .p-card-content {
-  flex-grow: 1;
+/* Image principale */
+.gallery-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
-.service-description {
-  color: #555;
-  margin-bottom: 1rem;
-  line-height: 1.5;
+.gallery-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: gallery-fade 0.3s ease;
+}
+
+@keyframes gallery-fade {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+/* Flèches de navigation */
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(11, 15, 26, 0.5);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &.prev { left: 0.6rem; }
+  &.next { right: 0.6rem; }
+
+  &:hover {
+    background: #7F5AF0;
+    transform: translateY(-50%) scale(1.08);
+  }
+}
+
+/* Compteur d'images */
+.gallery-counter {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 26, 0.6);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Bande de miniatures */
+.gallery-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  overflow-x: auto;
+  background: rgba(0, 0, 0, 0.25);
+  scrollbar-width: thin;
+}
+
+.gallery-thumb {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &:hover { opacity: 1; }
+
+  &.active {
+    opacity: 1;
+    border-color: #7F5AF0;
+  }
+}
+
+.dialog-gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(127, 90, 240, 0.35), rgba(44, 182, 125, 0.3));
+
+  i { font-size: 3rem; color: #fff; }
+}
+
+/* Infos à droite */
+.dialog-info {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 2rem 1.75rem;
+}
+
+.dialog-category {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #A78BFA;
+  background: rgba(127, 90, 240, 0.14);
+  border: 1px solid rgba(127, 90, 240, 0.3);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.dialog-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.dialog-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: #fff;
+  margin-bottom: 0.85rem;
+
+  i { color: #ffc107; }
+
+  .rating-count { color: #A0A0A0; }
+}
+
+.dialog-description {
+  margin: 0 0 1.4rem;
+  color: #C4CEDD;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  white-space: pre-line;
+  flex: 1;
+}
+
+.dialog-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #A0A0A0;
+
+  i { color: #22C55E; font-size: 0.8rem; }
+}
+
+.meta-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+
+  &.price { color: #2CB67D; }
+}
+
+.dialog-actions {
+  margin-top: auto;
+}
+
+/* Bouton de fermeture flottant */
+.dialog-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(11, 15, 26, 0.55);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover { background: rgba(255, 77, 77, 0.85); }
+}
+
+@media (max-width: 640px) {
+  .dialog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-gallery {
+    min-height: 220px;
+    max-height: 240px;
+  }
+
+  .dialog-gallery-placeholder {
+    min-height: 220px;
+  }
+}
+
+/* ── Légende sous la card ─────────────────────────────────── */
+.service-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0 0.15rem;
+}
+
+/* Titre : bien dimensionné, sur une seule ligne */
+.service-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .service-info {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .info-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: #666;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: #A0A0A0;
+
+  i { color: #22C55E; font-size: 0.85rem; }
 }
 
-.info-row i {
-  color: #9c27b0;
+.service-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2CB67D;
+  white-space: nowrap;
 }
 
-.price {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #9c27b0;
+/* ── Détail dépliable (bouton « Voir + ») ─────────────────── */
+.service-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
+}
+
+.service-detail-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.service-description {
+  margin: 0.25rem 0 0.5rem;
+  color: #C4CEDD;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .rating {
   display: flex;
   align-items: center;
   gap: 0.3rem;
-}
+  font-size: 0.85rem;
+  color: #fff;
 
-.rating i {
-  color: #ffc107;
+  i { color: #ffc107; }
+
+  .rating-count { color: #A0A0A0; font-weight: 400; }
 }
 
 @media (max-width: 768px) {
   .services-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 
   .header h1 {

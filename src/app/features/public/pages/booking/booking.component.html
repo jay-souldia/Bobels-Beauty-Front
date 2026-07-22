@@ -314,7 +314,7 @@
             <td colspan="3" class="text-right font-bold" style="border-top:2px solid #e5e7eb;padding-top:.75rem">
               Total ({{ totalDuration() }} min)
             </td>
-            <td class="text-right font-bold" style="border-top:2px solid #e5e7eb;color:#7F5AF0;padding-top:.75rem">
+            <td class="text-right font-bold" style="border-top:2px solid #e5e7eb;color:#22C55E;padding-top:.75rem">
               {{ totalPrice() | number:'1.2-2' }} €
             </td>
           </tr>
@@ -456,11 +456,11 @@
 
       <!-- Récapitulatif du montant -->
       <div class="flex align-items-center justify-content-between mt-4 p-3"
-        style="background:rgba(127,90,240,0.08);border-radius:10px;border:1px solid rgba(127,90,240,0.2)">
+        style="background:rgba(34, 197, 94,0.08);border-radius:10px;border:1px solid rgba(34, 197, 94,0.2)">
         <span class="font-semibold">
           {{ selectedPaymentType() === PaymentType.Deposit ? 'Acompte à régler' : 'Montant total à régler' }}
         </span>
-        <span class="font-bold text-xl" style="color:#7F5AF0">{{ amountToPay() | number:'1.2-2' }} €</span>
+        <span class="font-bold text-xl" style="color:#22C55E">{{ amountToPay() | number:'1.2-2' }} €</span>
       </div>
 
       @if (selectedPaymentType() === PaymentType.Deposit) {

@@ -100,6 +100,9 @@ export class ProductsManagementComponent implements OnInit {
     this.productForm = this.fb.group({
       name:              ['', [Validators.required, Validators.maxLength(200)]],
       description:       [''],
+      usageInstructions: ['', Validators.maxLength(4000)],
+      composition:       ['', Validators.maxLength(4000)],
+      usagePrecautions:  ['', Validators.maxLength(4000)],
       productCategoryId: ['', Validators.required],
       price:             [0,  [Validators.required, Validators.min(0)]],
       stockQuantity:     [0,  [Validators.required, Validators.min(0)]],
@@ -124,6 +127,9 @@ export class ProductsManagementComponent implements OnInit {
     this.editingProductId.set(product.id);
     this.productForm.patchValue({
       name: product.name, description: product.description,
+      usageInstructions: product.usageInstructions,
+      composition: product.composition,
+      usagePrecautions: product.usagePrecautions,
       productCategoryId: product.productCategoryId,
       price: product.price, stockQuantity: product.stockQuantity,
       sku: product.sku, isActive: product.isActive
@@ -172,6 +178,9 @@ export class ProductsManagementComponent implements OnInit {
     if (this.isEditMode() && this.editingProductId()) {
       const dto: UpdateProductDto = {
         name: f.name, description: f.description,
+        usageInstructions: f.usageInstructions,
+        composition: f.composition,
+        usagePrecautions: f.usagePrecautions,
         productCategoryId: f.productCategoryId,
         price: f.price, stockQuantity: f.stockQuantity,
         sku: f.sku, isActive: f.isActive
@@ -183,6 +192,9 @@ export class ProductsManagementComponent implements OnInit {
     } else {
       const dto: CreateProductDto = {
         name: f.name, description: f.description,
+        usageInstructions: f.usageInstructions,
+        composition: f.composition,
+        usagePrecautions: f.usagePrecautions,
         productCategoryId: f.productCategoryId,
         price: f.price, stockQuantity: f.stockQuantity, sku: f.sku
       };

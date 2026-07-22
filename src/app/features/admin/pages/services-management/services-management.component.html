@@ -8,6 +8,7 @@
 
   <!-- Formulaire de création/édition -->
   @if (showForm()) {
+  <div #formCard>
   <p-card styleClass="mb-6 shadow-sm">
     <ng-template pTemplate="title">
       <h2 class="m-0 text-xl font-medium">{{ isEditMode() ? 'Modifier la prestation' : 'Nouvelle prestation' }}</h2>
@@ -28,7 +29,7 @@
 
         <div class="col-12 md:col-5">
           <p-iftalabel>
-            <p-select id="serviceCategoryId" formControlName="serviceCategoryId"
+            <p-select inputId="serviceCategoryId" formControlName="serviceCategoryId"
               [options]="categoriesResource.value() || []" optionLabel="name" optionValue="id"
               styleClass="w-full" placeholder="Sélectionnez une catégorie"></p-select>
             <label for="serviceCategoryId">Catégorie <span class="text-red-500">*</span></label>
@@ -47,7 +48,7 @@
 
         <div class="col-12 md:col-4">
           <p-iftalabel>
-            <p-inputNumber id="durationMinutes" formControlName="durationMinutes" styleClass="w-full" />
+            <p-inputNumber inputId="durationMinutes" formControlName="durationMinutes" styleClass="w-full" />
             <label for="durationMinutes">Durée (minutes) <span class="text-red-500">*</span></label>
           </p-iftalabel>
           @if (serviceForm.get('durationMinutes')?.invalid && serviceForm.get('durationMinutes')?.touched) {
@@ -57,7 +58,7 @@
 
         <div class="col-12 md:col-4">
           <p-iftalabel>
-            <p-inputNumber id="price" formControlName="price" mode="currency" currency="EUR" locale="fr-FR"
+            <p-inputNumber inputId="price" formControlName="price" mode="currency" currency="EUR" locale="fr-FR"
               styleClass="w-full" />
             <label for="price">Prix <span class="text-red-500">*</span></label>
           </p-iftalabel>
@@ -69,7 +70,7 @@
         @if (isEditMode()) {
         <div class="col-12 md:col-3">
           <p-iftalabel>
-            <p-select id="isActive" formControlName="isActive" [options]="statusOptions"
+            <p-select inputId="isActive" formControlName="isActive" [options]="statusOptions"
               optionLabel="label" optionValue="value" styleClass="w-full"></p-select>
             <label for="isActive">Statut</label>
           </p-iftalabel>
@@ -77,10 +78,38 @@
         }
 
         <div class="col-12">
-          <label class="block font-medium mb-2 text-sm text-color-secondary">Image de la prestation</label>
+          <label class="block font-medium mb-2 text-sm text-color-secondary">Image principale (couverture)</label>
           <app-image-upload folder="services" [existingImageUrl]="currentImageUrl()"
             (imageUploaded)="onImageUploaded($event)" (imageRemoved)="onImageRemoved()">
           </app-image-upload>
+        </div>
+
+        <div class="col-12">
+          <label class="block font-medium mb-2 text-sm text-color-secondary">Galerie de photos (optionnel)</label>
+          <div class="gallery-manager">
+            @for (url of galleryUrls(); track url) {
+              <div class="gallery-thumb">
+                <img [src]="url | imageUrl" alt="Image de la galerie" />
+                <button type="button" class="gallery-remove" (click)="removeGalleryImage(url)"
+                  aria-label="Retirer cette image">
+                  <i class="pi pi-times"></i>
+                </button>
+              </div>
+            }
+            <label class="gallery-add" [class.uploading]="isUploadingGallery()">
+              @if (isUploadingGallery()) {
+                <i class="pi pi-spin pi-spinner"></i>
+              } @else {
+                <i class="pi pi-plus"></i>
+                <span>Ajouter</span>
+              }
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden
+                (change)="onGalleryFileSelected($event)" [disabled]="isUploadingGallery()" />
+            </label>
+          </div>
+          @if (galleryError()) {
+            <small class="text-red-500 block mt-1">{{ galleryError() }}</small>
+          }
         </div>
 
       </div>
@@ -91,6 +120,7 @@
       </div>
     </form>
   </p-card>
+  </div>
   }
 
   <!-- Tableau -->

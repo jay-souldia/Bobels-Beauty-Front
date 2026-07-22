@@ -15,7 +15,7 @@
 
 .error {
   color: #f44336;
-  background: #ffebee;
+  background:rgba(244,67,54,0.12);
   border-radius: 8px;
   min-height: auto;
   padding: 2rem;
@@ -55,13 +55,13 @@
 
 .service-title {
   font-size: 2.5rem;
-  color: #333;
+  color: #FFFFFF;
   margin-bottom: 0.5rem;
   font-weight: 700;
 }
 
 .service-category {
-  color: #666;
+  color: #A0A0A0;
   margin-bottom: 1rem;
 }
 
@@ -77,7 +77,7 @@
   align-items: center;
   padding: 1.5rem;
   background: #fdfdfd;
-  border: 1px solid #eee;
+  border: 1px solid rgba(255,255,255,0.10);
   border-radius: 12px;
   min-width: 160px;
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
@@ -85,13 +85,13 @@
 
 .detail-item i {
   font-size: 32px;
-  color: #9c27b0;
+  color: #22C55E;
   margin-bottom: 0.8rem;
 }
 
 .detail-label {
   font-size: 0.9rem;
-  color: #666;
+  color: #A0A0A0;
   margin-bottom: 0.3rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -100,16 +100,16 @@
 .detail-value {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #333;
+  color: #FFFFFF;
 }
 
 .price {
-  color: #9c27b0;
+  color: #22C55E;
 }
 
 .service-description {
   background: #fdfdfd;
-  border: 1px solid #eee;
+  border: 1px solid rgba(255,255,255,0.10);
   padding: 2rem;
   border-radius: 12px;
   margin-bottom: 2rem;
@@ -118,13 +118,13 @@
 
 .service-description h3 {
   margin-top: 0;
-  color: #333;
+  color: #FFFFFF;
   font-size: 1.5rem;
 }
 
 .service-description p {
   line-height: 1.7;
-  color: #555;
+  color: #C4CEDD;
   font-size: 1.05rem;
 }
 
@@ -147,7 +147,7 @@
 
 .reviews-header h3 {
   margin: 0;
-  color: #333;
+  color: #FFFFFF;
   font-size: 1.8rem;
 }
 
@@ -165,11 +165,11 @@
 .rating-value {
   font-size: 1.8rem;
   font-weight: bold;
-  color: #333;
+  color: #FFFFFF;
 }
 
 .rating-count {
-  color: #666;
+  color: #A0A0A0;
   font-size: 1.1rem;
 }
 
@@ -181,8 +181,8 @@
 
 .review-card {
   padding: 1.5rem;
-  background: #fff;
-  border: 1px solid #eee;
+  background:rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
   box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.05);
   border-radius: 12px;
 }
@@ -196,12 +196,12 @@
 
 .reviewer-name {
   font-weight: bold;
-  color: #333;
+  color: #FFFFFF;
   font-size: 1.1rem;
 }
 
 .review-date {
-  color: #999;
+  color: #A0A0A0;
   font-size: 0.95rem;
 }
 
@@ -217,7 +217,7 @@
 }
 
 .review-comment {
-  color: #555;
+  color: #C4CEDD;
   line-height: 1.6;
   font-size: 1.05rem;
 }
@@ -225,15 +225,15 @@
 .no-reviews {
   text-align: center;
   padding: 3rem;
-  color: #666;
+  color: #A0A0A0;
   background: #f9f9f9;
   border-radius: 12px;
-  border: 1px dashed #ddd;
+  border: 1px dashed rgba(255,255,255,0.10);
 }
 
 .no-reviews i {
   font-size: 48px;
-  color: #ccc;
+  color: rgba(255,255,255,0.25);
   margin-bottom: 1rem;
 }
 

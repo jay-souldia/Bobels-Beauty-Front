@@ -2,6 +2,9 @@ export interface Product {
   id: string;
   name: string;
   description?: string;
+  usageInstructions?: string;
+  composition?: string;
+  usagePrecautions?: string;
   productCategoryId: string;
   productCategoryName?: string;
   price: number;
@@ -19,6 +22,9 @@ export interface Product {
 export interface CreateProductDto {
   name: string;
   description?: string;
+  usageInstructions?: string;
+  composition?: string;
+  usagePrecautions?: string;
   productCategoryId: string;
   price: number;
   stockQuantity: number;
@@ -31,6 +37,9 @@ export interface CreateProductDto {
 export interface UpdateProductDto {
   name?: string;
   description?: string;
+  usageInstructions?: string;
+  composition?: string;
+  usagePrecautions?: string;
   productCategoryId?: string;
   price?: number;
   stockQuantity?: number;

@@ -55,48 +55,48 @@
 
 // Order status chips
 .status-pending {
-  background: #fff3e0;
+  background:rgba(255,152,0,0.12);
   color: #ff9800;
 }
 
 .status-processing {
-  background: #e3f2fd;
+  background: rgba(59,130,246,0.15);
   color: #2196f3;
 }
 
 .status-shipped {
-  background: #f3e5f5;
-  color: #9c27b0;
+  background:rgba(34,197,94,0.12);
+  color: #22C55E;
 }
 
 .status-delivered {
-  background: #e8f5e9;
+  background: rgba(34,197,94,0.15);
   color: #4caf50;
 }
 
 .status-cancelled {
-  background: #ffebee;
+  background:rgba(244,67,54,0.12);
   color: #f44336;
 }
 
 // Payment status chips
 .payment-paid {
-  background: #e8f5e9;
+  background: rgba(34,197,94,0.15);
   color: #4caf50;
 }
 
 .payment-pending {
-  background: #fff3e0;
+  background:rgba(255,152,0,0.12);
   color: #ff9800;
 }
 
 .payment-failed {
-  background: #ffebee;
+  background:rgba(244,67,54,0.12);
   color: #f44336;
 }
 
 .payment-refunded {
-  background: #e0e0e0;
+  background: rgba(255,255,255,0.10);
   color: #616161;
 }
 

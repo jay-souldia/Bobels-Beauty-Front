@@ -32,99 +32,87 @@
   } @else {
   <div class="products-grid">
     @for (product of filteredProducts(); track product.id) {
-    <p-card [style]="{ 'height': '100%' }">
-      <ng-template pTemplate="header">
+    <div class="product-card" [class.expanded]="isExpanded(product.id)"
+      [routerLink]="['/boutique', product.id]">
+
+      <div class="product-card-media">
         @if (product.imageUrl | imageUrl; as imgSrc) {
-          <div class="product-image-wrapper">
-            <img [src]="imgSrc" [alt]="product.name" class="card-image" />
-            <div class="badge-container">
-              @if (isOutOfStock(product)) {
-              <p-tag severity="danger" value="Rupture de stock"></p-tag>
-              } @else if (isLowStock(product)) {
-              <p-tag severity="warn" value="Stock limité"></p-tag>
-              }
-            </div>
-          </div>
+          <img [src]="imgSrc" [alt]="product.name" class="card-image" />
         } @else {
           <div class="product-image">
             <i class="pi pi-shopping-bag"></i>
-            <div class="badge-container">
-              @if (isOutOfStock(product)) {
-              <p-tag severity="danger" value="Rupture de stock"></p-tag>
-              } @else if (isLowStock(product)) {
-              <p-tag severity="warn" value="Stock limité"></p-tag>
-              }
-            </div>
           </div>
         }
-      </ng-template>
-
-      <ng-template pTemplate="title">
-        {{ product.name }}
-      </ng-template>
-
-      <ng-template pTemplate="subtitle">
-        @if (product.category) {
-        <p-tag severity="info" [value]="product.category"></p-tag>
-        }
-      </ng-template>
-
-      <p class="product-description">
-        {{ product.description || 'Description non disponible' }}
-      </p>
-
-      <div class="product-info">
-        <div class="price-row">
-          <span class="price">{{ product.price | number:'1.2-2' }} €</span>
-
-          @if (product.averageRating && product.reviewCount) {
-          <div class="rating">
-            <i class="pi pi-star-fill"></i>
-            <span>{{ product.averageRating | number:'1.1-1' }}</span>
-            <span class="text-sm font-normal">({{ product.reviewCount }})</span>
-          </div>
+        <div class="badge-container">
+          @if (isOutOfStock(product)) {
+          <p-tag severity="danger" value="Rupture de stock"></p-tag>
+          } @else if (isLowStock(product)) {
+          <p-tag severity="warn" value="Stock limité"></p-tag>
           }
         </div>
-
-        <div class="stock-info" [class.stock-low]="isLowStock(product)"
-          [class.stock-ok]="!isOutOfStock(product) && !isLowStock(product)" [class.stock-out]="isOutOfStock(product)">
-          <i [class]="isOutOfStock(product) ? 'pi pi-ban' : 'pi pi-check-circle'"></i>
-          <span>{{ getStockLabel(product) }}</span>
-        </div>
-
-        @if (product.sku) {
-        <div class="stock-info">
-          <i class="pi pi-ticket"></i>
-          <span>SKU: {{ product.sku }}</span>
-        </div>
-        }
-
-        @if (product.weight) {
-        <div class="stock-info">
-          <i class="pi pi-box"></i>
-          <span>{{ product.weight }}g</span>
-        </div>
-        }
       </div>
 
-      <ng-template pTemplate="footer">
-        <div class="card-actions">
+      <div class="product-card-body">
+        <h3 class="product-title" [title]="product.name">{{ product.name }}</h3>
+
+        <div class="product-meta">
+          <span class="price">{{ product.price | number:'1.2-2' }} €</span>
+          <span class="stock-info" [class.stock-low]="isLowStock(product)"
+            [class.stock-ok]="!isOutOfStock(product) && !isLowStock(product)"
+            [class.stock-out]="isOutOfStock(product)">
+            <i [class]="isOutOfStock(product) ? 'pi pi-ban' : 'pi pi-check-circle'"></i>
+            {{ getStockLabel(product) }}
+          </span>
+        </div>
+
+        <div class="product-detail" [class.open]="isExpanded(product.id)">
+          <div class="product-detail-inner">
+            @if (product.category) {
+            <p-tag severity="info" [value]="product.category"></p-tag>
+            }
+            <p class="product-description">
+              {{ product.description || 'Description non disponible' }}
+            </p>
+            @if (product.averageRating && product.reviewCount) {
+            <div class="detail-row rating">
+              <i class="pi pi-star-fill"></i>
+              <span>{{ product.averageRating | number:'1.1-1' }}</span>
+              <span class="rating-count">({{ product.reviewCount }})</span>
+            </div>
+            }
+            @if (product.sku) {
+            <div class="detail-row">
+              <i class="pi pi-ticket"></i>
+              <span>SKU: {{ product.sku }}</span>
+            </div>
+            }
+            @if (product.weight) {
+            <div class="detail-row">
+              <i class="pi pi-box"></i>
+              <span>{{ product.weight }}g</span>
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="card-actions" (click)="$event.stopPropagation()">
           <p-button
-            label="Détails"
-            icon="pi pi-eye"
+            [icon]="isExpanded(product.id) ? 'pi pi-eye-slash' : 'pi pi-eye'"
             severity="secondary"
             [outlined]="true"
-            [routerLink]="['/boutique', product.id]">
+            [ariaLabel]="isExpanded(product.id) ? 'Masquer les détails' : 'Voir les détails'"
+            (onClick)="toggleExpand(product.id)">
           </p-button>
           <p-button
             [label]="isOutOfStock(product) ? 'Indisponible' : 'Ajouter'"
             icon="pi pi-shopping-cart"
+            styleClass="add-btn"
             [disabled]="isOutOfStock(product)"
             (onClick)="cartService.addItem(product, 1)">
           </p-button>
         </div>
-      </ng-template>
-    </p-card>
+      </div>
+    </div>
     }
   </div>
   }

@@ -33,8 +33,8 @@
   } @else {
   <div class="services-grid">
     @for (service of filteredServices(); track service.id) {
-    <p-card [style]="{ 'height': '100%' }">
-      <ng-template pTemplate="header">
+    <div class="service-item" [class.expanded]="isExpanded(service.id)">
+      <div class="service-card">
         @if (service.imageUrl | imageUrl; as imgSrc) {
           <img [src]="imgSrc" [alt]="service.name" class="card-image" />
         } @else {
@@ -42,52 +42,138 @@
             <i class="pi pi-sparkles"></i>
           </div>
         }
-      </ng-template>
 
-      <ng-template pTemplate="title">
-        {{ service.name }}
-      </ng-template>
+        <button type="button" class="eye-btn" (click)="openDetail(service)"
+          aria-label="Voir le détail de la prestation">
+          <i class="pi pi-eye"></i>
+        </button>
 
-      <ng-template pTemplate="subtitle">
-        <p-tag severity="info" [value]="getCategoryName(service.serviceCategoryId)"></p-tag>
-      </ng-template>
-
-      <p class="service-description">
-        {{ service.description || 'Description non disponible' }}
-      </p>
-
-      <div class="service-info">
-        <div class="info-row">
-          <i class="pi pi-clock"></i>
-          <span>{{ service.durationMinutes }} minutes</span>
+        <div class="card-overlay">
+          <p-button [label]="isExpanded(service.id) ? 'Voir -' : 'Voir +'"
+            [icon]="isExpanded(service.id) ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+            severity="secondary" size="small" (onClick)="toggleExpand(service.id)"
+            styleClass="w-full"></p-button>
+          <p-button label="Réserver" icon="pi pi-calendar-plus" size="small"
+            [routerLink]="['/reserver', service.id]" styleClass="w-full"></p-button>
         </div>
-
-        <div class="info-row">
-          <i class="pi pi-euro"></i>
-          <span class="price">{{ service.price | number:'1.2-2' }} €</span>
-        </div>
-
-        @if (service.averageRating && service.reviewCount) {
-        <div class="info-row">
-          <div class="rating">
-            <i class="pi pi-star-fill"></i>
-            <span>{{ service.averageRating | number:'1.1-1' }}</span>
-            <span class="text-sm font-normal">({{ service.reviewCount }} avis)</span>
-          </div>
-        </div>
-        }
       </div>
 
-      <ng-template pTemplate="footer">
-        <div class="flex flex-col gap-2 mt-4">
-          <p-button label="Détails" icon="pi pi-info-circle" severity="secondary"
-            [routerLink]="['/prestations', service.id]" styleClass="w-full"></p-button>
-          <p-button label="Réserver" icon="pi pi-calendar-plus" [routerLink]="['/reserver', service.id]"
-            styleClass="w-full"></p-button>
+      <div class="service-caption">
+        <h3 class="service-title" [title]="service.name">{{ service.name }}</h3>
+
+        <div class="service-info">
+          <span class="info-row">
+            <i class="pi pi-clock"></i>
+            {{ service.durationMinutes }} min
+          </span>
+          <span class="service-price">{{ service.price | number:'1.2-2' }} €</span>
         </div>
-      </ng-template>
-    </p-card>
+
+        <div class="service-detail" [class.open]="isExpanded(service.id)">
+          <div class="service-detail-inner">
+            <p class="service-description">
+              {{ service.description || 'Description non disponible' }}
+            </p>
+            @if (service.averageRating && service.reviewCount) {
+            <div class="rating">
+              <i class="pi pi-star-fill"></i>
+              <span>{{ service.averageRating | number:'1.1-1' }}</span>
+              <span class="rating-count">({{ service.reviewCount }} avis)</span>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
     }
   </div>
   }
 </div>
+
+<!-- Dialog : détail d'une prestation -->
+<p-dialog [(visible)]="dialogVisible" [modal]="true" [draggable]="false" [resizable]="false"
+  [dismissableMask]="true" [showHeader]="false" [style]="{ width: '52rem', maxWidth: '95vw' }"
+  styleClass="service-dialog" [contentStyle]="{ padding: '0' }">
+  @if (selectedService(); as service) {
+    <button type="button" class="dialog-close" (click)="dialogVisible.set(false)" aria-label="Fermer">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <div class="dialog-layout">
+
+      <!-- Galerie personnalisée : photos à gauche -->
+      <div class="dialog-gallery">
+        @if (activeImage(); as mainUrl) {
+          <div class="gallery-main">
+            <img [src]="mainUrl | imageUrl" [alt]="service.name" class="gallery-main-img" />
+
+            @if (selectedImages().length > 1) {
+              <button type="button" class="gallery-nav prev" (click)="prevImage()"
+                aria-label="Image précédente">
+                <i class="pi pi-chevron-left"></i>
+              </button>
+              <button type="button" class="gallery-nav next" (click)="nextImage()"
+                aria-label="Image suivante">
+                <i class="pi pi-chevron-right"></i>
+              </button>
+              <span class="gallery-counter">{{ activeImageIndex() + 1 }} / {{ selectedImages().length }}</span>
+            }
+          </div>
+
+          @if (selectedImages().length > 1) {
+            <div class="gallery-thumbs">
+              @for (url of selectedImages(); track url; let i = $index) {
+                <button type="button" class="gallery-thumb" [class.active]="i === activeImageIndex()"
+                  (click)="selectImage(i)" (mouseenter)="selectImage(i)"
+                  [attr.aria-label]="'Voir la photo ' + (i + 1)">
+                  <img [src]="url | imageUrl" [alt]="service.name" />
+                </button>
+              }
+            </div>
+          }
+        } @else {
+          <div class="dialog-gallery-placeholder">
+            <i class="pi pi-sparkles"></i>
+          </div>
+        }
+      </div>
+
+      <!-- Infos à droite -->
+      <div class="dialog-info">
+        @if (service.serviceCategoryName) {
+          <span class="dialog-category">{{ service.serviceCategoryName }}</span>
+        }
+
+        <h2 class="dialog-title">{{ service.name }}</h2>
+
+        @if (service.averageRating && service.reviewCount) {
+          <div class="dialog-rating">
+            <i class="pi pi-star-fill"></i>
+            <span>{{ service.averageRating | number:'1.1-1' }}</span>
+            <span class="rating-count">({{ service.reviewCount }} avis)</span>
+          </div>
+        }
+
+        <p class="dialog-description">
+          {{ service.description || 'Description non disponible' }}
+        </p>
+
+        <div class="dialog-meta">
+          <div class="meta-box">
+            <span class="meta-label"><i class="pi pi-clock"></i> Durée</span>
+            <span class="meta-value">{{ service.durationMinutes }} min</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label"><i class="pi pi-tag"></i> Tarif</span>
+            <span class="meta-value price">{{ service.price | number:'1.2-2' }} €</span>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <p-button label="Réserver" icon="pi pi-calendar-plus" styleClass="w-full"
+            [routerLink]="['/reserver', service.id]" (onClick)="dialogVisible.set(false)"></p-button>
+        </div>
+      </div>
+    </div>
+  }
+</p-dialog>

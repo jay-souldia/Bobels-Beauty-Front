@@ -3,9 +3,18 @@ import { RouterLink } from '@angular/router';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { CarouselModule } from 'primeng/carousel';
 
 import { ServiceService } from '../../../../core/services/service.service';
 import { Service } from '../../../../core/models/service.model';
+
+interface Showcase {
+  title: string;
+  category: string;
+  image: string;
+  routerLink: string;
+  queryParams?: Record<string, string>;
+}
 
 interface Testimonial {
   id: number;
@@ -21,7 +30,7 @@ interface Testimonial {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CommonModule, DecimalPipe, ProgressSpinnerModule],
+  imports: [RouterLink, CommonModule, DecimalPipe, ProgressSpinnerModule, CarouselModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -45,6 +54,52 @@ export class HomeComponent {
       })
       .slice(0, 6);
   });
+
+  // ── Créations mises en avant (carousel circulaire) ───────────
+  showcases: Showcase[] = [
+    {
+      title: 'French Fleur de Cerisier',
+      category: 'Nail Art — Ongles',
+      image: 'images/prestations/cherry-blossom.jpg',
+      routerLink: '/prestations',
+      queryParams: { categoryName: 'ongles' }
+    },
+    {
+      title: 'French Esprit Plage',
+      category: 'Nail Art — Ongles',
+      image: 'images/prestations/beach-french.jpg',
+      routerLink: '/prestations',
+      queryParams: { categoryName: 'ongles' }
+    },
+    {
+      title: 'Amande Lilas Étoilée',
+      category: 'Nail Art — Ongles',
+      image: 'images/prestations/lilac-starfish.jpg',
+      routerLink: '/prestations',
+      queryParams: { categoryName: 'ongles' }
+    },
+    {
+      title: 'Menthe Marine',
+      category: 'Nail Art — Ongles',
+      image: 'images/prestations/mint-starfish.jpg',
+      routerLink: '/prestations',
+      queryParams: { categoryName: 'ongles' }
+    },
+    {
+      title: 'Fuchsia Étoile de Mer',
+      category: 'Nail Art — Ongles',
+      image: 'images/prestations/pink-starfish.jpg',
+      routerLink: '/prestations',
+      queryParams: { categoryName: 'ongles' }
+    }
+  ];
+
+  // Responsive : nombre de vignettes visibles selon la largeur d'écran
+  carouselResponsiveOptions = [
+    { breakpoint: '1200px', numVisible: 3, numScroll: 1 },
+    { breakpoint: '992px',  numVisible: 2, numScroll: 1 },
+    { breakpoint: '640px',  numVisible: 1, numScroll: 1 }
+  ];
 
   // ── Avis clients (statiques — affichés en attendant une API publique) ──
   testimonials: Testimonial[] = [

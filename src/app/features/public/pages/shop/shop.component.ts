@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { rxResource } from '@angular/core/rxjs-interop';
 
-import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { SelectModule } from 'primeng/select';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
@@ -21,7 +20,6 @@ import { ImageUrlPipe } from '../../../../shared/pipes/image-url.pipe';
     CommonModule,
     FormsModule,
     RouterLink,
-    CardModule,
     ButtonModule,
     SelectModule,
     ProgressSpinnerModule,
@@ -92,8 +90,23 @@ export class ShopComponent {
     if (product.stockQuantity === 0) {
       return 'Rupture de stock';
     } else if (product.stockQuantity <= 5) {
-      return `Stock limité (${product.stockQuantity})`;
+      return 'Stock limité';
     }
-    return `En stock (${product.stockQuantity})`;
+    return 'En stock';
+  }
+
+  // ── Cards dépliables (bouton « voir ») ────────────────────
+  expandedProducts = signal<Set<string>>(new Set());
+
+  isExpanded(productId: string): boolean {
+    return this.expandedProducts().has(productId);
+  }
+
+  toggleExpand(productId: string): void {
+    this.expandedProducts.update(set => {
+      const next = new Set(set);
+      next.has(productId) ? next.delete(productId) : next.add(productId);
+      return next;
+    });
   }
 }

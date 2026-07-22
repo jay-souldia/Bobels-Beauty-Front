@@ -72,7 +72,7 @@ export class CheckoutComponent implements OnInit, AfterViewInit, OnDestroy {
             fontFamily:      'Inter, sans-serif',
             fontSize:        '15px',
             '::placeholder': { color: '#6B7280' },
-            iconColor:       '#7F5AF0'
+            iconColor:       '#22C55E'
           },
           invalid: { color: '#FF4D4D' }
         }

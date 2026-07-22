@@ -15,7 +15,7 @@
 
 .stripe-info { font-size: 0.82rem; color: var(--text-light); margin: 0 0 1rem; display: flex; align-items: center; gap: 0.4rem; i { color: var(--accent); } }
 .stripe-loading { color: var(--text-medium); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; padding: 1rem 0; }
-#stripe-card-element { background: #131929; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 1rem; transition: border-color 0.2s; &:focus-within { border-color: #7F5AF0; } }
+#stripe-card-element { background: #131929; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 1rem; transition: border-color 0.2s; &:focus-within { border-color: #22C55E; } }
 #stripe-card-element.hidden { display: none; }
 
 .checkout-summary-box {

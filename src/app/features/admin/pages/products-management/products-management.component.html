@@ -44,6 +44,27 @@
           </p-iftalabel>
         </div>
 
+        <div class="col-12">
+          <p-iftalabel>
+            <textarea pTextarea id="usageInstructions" formControlName="usageInstructions" [rows]="3" class="w-full"></textarea>
+            <label for="usageInstructions">Mode d'emploi</label>
+          </p-iftalabel>
+        </div>
+
+        <div class="col-12">
+          <p-iftalabel>
+            <textarea pTextarea id="composition" formControlName="composition" [rows]="3" class="w-full"></textarea>
+            <label for="composition">Composition</label>
+          </p-iftalabel>
+        </div>
+
+        <div class="col-12">
+          <p-iftalabel>
+            <textarea pTextarea id="usagePrecautions" formControlName="usagePrecautions" [rows]="3" class="w-full"></textarea>
+            <label for="usagePrecautions">Précautions d'emploi</label>
+          </p-iftalabel>
+        </div>
+
         <div class="col-12 md:col-3">
           <p-iftalabel>
             <p-inputNumber id="price" formControlName="price" mode="currency" currency="EUR" locale="fr-FR"
