@@ -1,0 +1,27 @@
+# Dépendances & artefacts : régénérés dans l'image
+node_modules/
+dist/
+.angular/
+out-tsc/
+tmp/
+
+# Outillage local
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+.editorconfig
+
+# Logs et scratch (déjà ignorés par git, mais le contexte Docker ne lit pas .gitignore)
+*.log
+build*.log
+build-output*.txt
+npm-debug.log
+yarn-error.log
+
+# Documentation & conteneurisation
+*.md
+Dockerfile
+.dockerignore
+docker-compose*.yml
